@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Festa do Samuel</title>
+<title>1 aninho do Samuel</title>
 <meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Festa do Samuel 🦕">
+<meta property="og:title" content="1 aninho do Samuel 🦕">
 <meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
 <meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/claro/">
 <meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/claro/capa.jpg">
@@ -80,7 +80,7 @@ dino('f',bra('f'));
 novo('ab',tx(430,76,'Um convite')+tx(560,168,'especial','g','var(--coral)'));
 novo('fr',tx(330,74,'Você foi convidado')+tx(424,74,'para a festa mais')+tx(560,150,'esperada!','g','var(--coral)'));
 novo('nome',tx(0,232,[...C.nome].map(l=>`<i>${l}</i>`).join(''),'g','var(--coral)'));novo('ano',tx(0,92,'faz 1 ano!'));const LT=[...E.nome.querySelectorAll('i')];
-const DET=[tx(0,104,'Festa do '+C.nome,'g','var(--coral)'),tx(0,64,dia,'g'),tx(0,58,C.hora),tx(0,56,C.local,'g','var(--agua)'),tx(-31,50,C.rua)+tx(31,50,C.bairro)].map((h,i)=>novo('d'+i,h)),DY=[612,728,802,898,990];
+const DET=[tx(0,104,'1 aninho do '+C.nome,'g','var(--coral)'),tx(0,64,dia,'g'),tx(0,58,C.hora),tx(0,56,C.local,'g','var(--agua)'),tx(-31,50,C.rua)+tx(31,50,C.bairro)].map((h,i)=>novo('d'+i,h)),DY=[612,728,802,898,990];
 novo('bot',`<a class="b" id="bSim" target="_blank" rel="noopener" style="left:-446px;width:520px;background:var(--agua)">Confirmar presença</a><a class="b" id="bMapa" target="_blank" rel="noopener" style="left:98px;width:348px;background:#DDF0E9;color:#2F665D">Ver no mapa</a>`);
 const CF=Array.from({length:18},(_,i)=>{const e=document.createElement('i');e.className='conf';e.style.cssText=`background:${['#FBDD9C','#B5D9E8','#F9CBB4','#D6CBEC','#B4DDC4'][i%5]};border-radius:50%`;E.sol.before(e);return e});
 novo('dica',`<button class="b" id="abrir" style="left:-245px;top:-60px;width:490px;background:var(--agua)">Toque para abrir</button>`);
