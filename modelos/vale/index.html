@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Festa do Samuel</title>
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Festa do Samuel 🦕">
+<meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/vale/">
+<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/vale/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/l0.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3A2458">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Rammetto+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--terra:#43231B;--lava:#B9341F;--mata:#1F5A44}
+*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#3A2458}
+[hidden]{display:none!important}
+#janela{position:fixed;inset:0;overflow:hidden}.ceu{position:fixed;inset:0}#ceu1{background:linear-gradient(#3A2458,#8E3B6B 26%,#E8653F 50%,#FFB347 66%,#FFD97A)}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+.p{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.p>img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.t{position:absolute;left:-540px;width:1080px;text-align:center;white-space:nowrap;line-height:1;color:var(--terra);font-family:Lexend,sans-serif;font-weight:700;margin:0}
+.g{font-family:"Rammetto One",Lexend,sans-serif;font-weight:400}
+.b{position:absolute;display:flex;align-items:center;justify-content:center;height:120px;border:0;border-radius:60px;font:700 43px/1 Lexend,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;touch-action:manipulation;cursor:pointer;transition:scale .13s cubic-bezier(.23,1,.32,1);padding:0;box-shadow:0 9px 0 rgba(40,14,10,.55)}
+.b:active{scale:.97}.b:focus-visible{outline:8px solid var(--terra);outline-offset:6px}
+.conf{position:absolute;left:0;top:0;width:22px;height:22px;will-change:transform}
+.ui{position:fixed;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.ui button{height:44px;width:44px;padding:10px;border:0;border-radius:22px;background:#FFEBC4;color:#43231B;cursor:pointer;touch-action:manipulation}
+.ui button:focus-visible{outline:3px solid #43231B;outline-offset:2px}
+.ui svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* "Dinossauros", do Mundo Bita, no tocador oficial do Spotify */
+#tv{position:fixed;left:12px;right:12px;bottom:12px;height:0;transition:opacity .5s}
+#tv.fora{opacity:0;pointer-events:none}
+/* tocador inteiro, reduzido no cantinho; cresce só quando é preciso tocar no play */
+#tela{position:absolute;left:0;bottom:0;width:290px;height:80px;transform:scale(.54);transform-origin:left bottom;transition:transform .4s}
+#tela.grande{transform:none}#tela iframe{display:block;width:290px;height:80px;border:0;border-radius:12px}
+#aviso{position:fixed;left:12px;bottom:102px;white-space:nowrap;background:#B9341F;color:#fff;font:700 15px Lexend,sans-serif;padding:9px 16px;border-radius:20px;text-decoration:none}
+#tv .ui{position:absolute;left:auto;right:0;bottom:0}#tv #rever{margin:0}
+@media(prefers-reduced-motion:reduce){#tv,#tela,.b{transition:none}}
+</style>
+</head>
+<body>
+<div class="ceu" id="ceu1"></div>
+<main id="janela"><div id="palco"></div></main>
+<div id="tv" class="fora"><div id="tela"><div id="sp"></div></div><div class="ui" id="ui"></div></div>
+<a id="aviso" hidden href="https://open.spotify.com/track/2c9JSOnIet8d2SIL0BZfhN" target="_blank" rel="noopener">Toque no play para ouvir a música</a>
+<script type="module">
+import PECAS from './pecas.js';
+/* ====== DADOS DO CONVITE ====== */
+const C={nome:'Samuel',data:'2027-02-27',hora:'das 15h às 19h30',local:'Salão de Festas',rua:"Rua Espigão d'Oeste, 103",bairro:'Jd. das Graças',whatsapp:'5511992089141'};
+const $=i=>document.getElementById(i),sin=Math.sin,cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*x*(x*(x*6-15)+10),sai=x=>1-(1-x)**3,back=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,k)=>a+(b-a)*k;
+const dt=new Date(C.data+'T12:00'),sem=dt.toLocaleDateString('pt-BR',{weekday:'long'}),dia=sem[0].toUpperCase()+sem.slice(1)+', '+dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+const palco=$('palco'),M=Object.fromEntries(PECAS.map(o=>[o.n,o])),E={};
+const novo=(id,html='',pai=palco)=>{const e=document.createElement('div');e.className='p';e.innerHTML=html;pai.append(e);return E[id]=e};
+const peca=(id,n=id,pai)=>{const o=M[n];return novo(id,`<img src="img/${n}.webp" alt="" decoding="sync" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px">`,pai)};
+const tx=(y,z,txt,cls='',cor='')=>`<p class="t ${cls}" style="top:${y-z*.5}px;font-size:${z}px;${cor?'color:'+cor:''}">${txt}</p>`;
+const S=(e,x,y,s=1,r=0,sy=s)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)},${sy.toFixed(4)})`};
+const V=(e,v)=>{v=v<.01?0:v>.99?1:v;if(e.v!==v){e.v=v;e.style.opacity=v;e.style.visibility=v?'visible':'hidden'}};
+
+// de trás para a frente
+const mundo=novo('mundo');peca('sol','sol',mundo);for(let i=0;i<4;i++)peca('f'+i,'fumo',mundo);peca('vulcao','vulcao',mundo);
+const BR=Array.from({length:16},(_,i)=>{const e=document.createElement('i');e.className='conf';e.style.cssText=`background:${['#FFD35C','#FF8A2B','#FFF0A8'][i%3]};border-radius:50%`;mundo.append(e);return e});
+peca('montes','montes',mundo);peca('p0','pte',mundo);peca('p1','pte',mundo);peca('mata','mata',mundo);peca('bra1','bra',mundo);peca('chao','chao',mundo);peca('bra2','bra',mundo);
+novo('laj1','',mundo);peca('laje1','laje1',E.laj1);novo('l1t',tx(-116,66,'Você foi convidado')+tx(-34,66,'para a festa mais')+tx(96,122,'esperada!','g','var(--lava)'),E.laj1);
+novo('rex','',mundo);peca('rexl','rexl',E.rex);novo('tronco','',E.rex);peca('rexm','rexm',E.tronco);peca('rexc','rexc',E.tronco);peca('rexp','rexp',E.rex);peca('rexb','rexb',E.tronco);
+novo('laj2','',mundo);peca('laje2','laje2',E.laj2);
+peca('anel','anel',mundo);for(let i=0;i<6;i++)peca('l'+i,'l'+i,mundo);novo('ano',tx(0,104,'faz 1 ano!','g','#FFF3D6'),mundo);E.ano.firstChild.style.cssText+=';-webkit-text-stroke:26px #43231B;paint-order:stroke fill';
+const DET=[tx(0,82,'Festa do '+C.nome,'g','var(--lava)'),tx(0,66,dia),tx(0,58,C.hora),tx(0,56,C.local,'','var(--mata)'),tx(-31,50,C.rua)+tx(31,50,C.bairro)].map((h,i)=>novo('d'+i,h,mundo)),DY=[694,808,886,978,1076];
+novo('bot',`<a class="b" id="bSim" target="_blank" rel="noopener" style="left:-438px;width:512px;background:var(--lava)">Confirmar presença</a><a class="b" id="bMapa" target="_blank" rel="noopener" style="left:98px;width:340px;background:var(--mata)">Ver no mapa</a>`,mundo);
+peca('ste','ste',mundo);peca('tri','tri',mundo);
+const CF=Array.from({length:34},(_,i)=>{const e=document.createElement('i');e.className='conf';e.style.cssText=`background:${['#FFD35C','#FF8A2B','#5FA04A','#FFF3D6','#E4472B'][i%5]};border-radius:${i%2?'50%':'5px'};${i%3?'':'height:34px;width:14px'}`;mundo.append(e);return e});
+// folhagem e portão, na frente de tudo
+const FL=[['samb',-40,2010,.86,14,-1],['samb',1120,2010,.86,-14,1],['palm',-80,-60,.5,136,-1],['mons',40,-90,.4,160,-1],['palm',1160,-60,.5,-136,1],['mons',1040,-90,.4,-160,1]];
+novo('port');peca('mu0','muro',E.port);peca('mu1','muro',E.port);peca('porte','porte',E.port);peca('portd','portd',E.port);peca('po0','poste',E.port);peca('po1','poste',E.port);
+novo('plc','',E.port);peca('placa','placa',E.plc);novo('plt',tx(0,49,'Tem dinossauro na festa!','g','#43231B'),E.plc);peca('escudo','escudo',E.port);
+FL.forEach((o,i)=>peca('fl'+i,o[0]));
+novo('dica',`<button class="b" id="abrir" style="left:-260px;top:-60px;width:520px;font-size:48px;background:var(--lava)">Toque para abrir</button>`);
+$('bSim').href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`Oi! Confirmo presença no aniversário do ${C.nome}!`);$('bMapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${C.rua}, ${C.bairro.replace('Jd.','Jardim')}`);
+const q=(i,k=.618)=>(i*k)%1;
+// largura real de cada letra do nome, para ficarem bem encostadas
+let LX=[-400,-240,-60,130,290,410],LK=1;const letras=()=>{const x=document.createElement('canvas').getContext('2d');x.font='190px "Rammetto One"';const w=[...C.nome.toUpperCase()].map(c=>x.measureText(c).width+10),soma=w.reduce((a,b)=>a+b,0);let a=-soma/2;LX=w.map(v=>(a+=v)-v/2);LK=Math.min(1,960/soma)};document.fonts.load('190px "Rammetto One"','SAMUEL').then(letras,()=>{});
+
+let meia=540,topo=0,t=0,ini=null,trava=false;
+const tela=()=>{const w=$('janela').clientWidth,h=$('janela').clientHeight,k=Math.min(w/1080,h/1920);palco.style.transform=`translate(${(w-1080*k)/2}px,${(h-1920*k)/2}px) scale(${k})`;meia=w/2/k;topo=960-h/2/k};addEventListener('resize',tela);tela();
+
+const P0=2,FIM=22,PASSO=[7.3,8.1,8.9],treme=(T,a,f=12)=>T>a&&T<a+.7?f*(1-(T-a)/.7)**2:0;
+function draw(T,r){
+ const a=io(p(T,P0+.35,P0+2.3)),z=io(p(T,P0+.9,P0+2.9)),b=io(p(T,P0+6.5,P0+7.4)),c=io(p(T,P0+14.6,P0+16.2));
+ let q0=treme(T,P0+.1,9)+treme(T,P0+3.55,9)+treme(T,P0+16.05,10);for(const s of PASSO)q0+=treme(T,P0+s,15);const rug=p(T,P0+9.5,P0+9.8)*(1-p(T,P0+10.7,P0+11.1));q0+=rug*6;
+ S(E.mundo,sin(r*61)*q0+540-540*mix(1.12,1,z),sin(r*73+1)*q0+960-960*mix(1.12,1,z),mix(1.12,1,z));
+ // vale
+ S(E.sol,mix(330,540,c),mix(700,420,c)+sin(r*.3)*4,mix(1,1.15,c));S(E.vulcao,mix(690,720,c),760,1);
+ for(let i=0;i<4;i++){const u=(r*.09+i/4)%1;S(E['f'+i],690+u*150+sin(r*.4+i)*16,690-u*520,.45+u*1.15,u*30);V(E['f'+i],sin(u*Math.PI)*.92)}
+ BR.forEach((e,i)=>{const u=(r*(.45+q(i)*.25)+q(i,.377))%1,x=(q(i,.7548)-.5)*420;S(e,680+x*u,690-Math.sin(u*Math.PI*.8)*(170+q(i)*190)+u*u*120,(.5+q(i)*.7)*(1-u*.5));V(e,1-u)});
+ S(E.montes,540,900,1);S(E.mata,540,960,1);S(E.chao,540,1330,1);
+ [[0,.34,900,430,0],[1,.22,700,300,.45]].forEach(([i,s,x,y,o])=>{const u=((r*.045+o)%1)*2*(meia+260)-(meia+260)+540;S(E['p'+i],u,y+sin(r*1.1+i*2)*30,s,-6+sin(r*.8+i)*5,s*(.76+.3*sin(r*4.6+i)))});
+ // pescoçudos passeando ao longe
+ {const an=T*9;S(E.bra1,560+an-(1-1)*0,936+Math.abs(sin(r*1.6))*-4,.46,sin(r*1.6)*.7);S(E.bra2,-60+an*1.4+b*-700,980+Math.abs(sin(r*1.4+1))*-5,.62,sin(r*1.4+1)*.7);const k=1-p(T,P0+6.9,P0+7.4);V(E.bra2,k);V(E.bra1,1-p(c,.2,.8))}
+ // pedra com o recado
+ {const s=back(p(T,P0+2.7,P0+3.6));S(E.laj1,540,mix(2500,1480,s)+b*1000,1,(1-s)*5);V(E.laj1,T>P0+2.6&&b<1?1:0)}
+ // T-Rex: três passos, rugido, apresenta o Samuel
+ {const n=PASSO.map((s,i)=>io(p(T,P0+s-.62,P0+s))),and=(n[0]+n[1]+n[2])/3,mx=1-and,gx=mix(-560,30,c),gy=mix(262,196,c),gs=mix(1.65,.98,c),lev=Math.max(...n.map(k=>sin(k*Math.PI)));
+ S(E.rex,gx-mx*1290,gy-lev*16,gs);const ab=rug*(20+sin(r*34)*3)+(1-rug)*(2+2*sin(r*1.7)),inc=-rug*7+sin(r*1.3)*.8;
+ // gira em volta do quadril
+ const gira=(e,cx,cy,g,s=1)=>{e.style.transform=`translate(${cx}px,${cy}px) rotate(${g.toFixed(2)}deg) scale(1,${s}) translate(${-cx}px,${-cy}px)`};
+ gira(E.tronco,320,280,inc+lev*1.6,1+.008*sin(r*2));gira(E.rexm,694,206,ab);gira(E.rexb,580,320,sin(r*2.2)*5+rug*-14);
+ const f1=sin((n[0]-n[1]+n[2])*Math.PI*.5)*13*(1-p(T,P0+9.1,P0+9.5)),pas=(and<1?1:0);gira(E.rexp,320,240,pas*(10-20*((n[0]+n[2])%1.0001))*lev);gira(E.rexl,320,240,pas*(-10+20*n[1])*lev);V(E.rex,T>P0+6.8?1:0)}
+ // foto, nome
+ {const s=back(p(T,P0+10.5,P0+11.3));S(E.anel,mix(690,300,c),mix(1050,372,c)+sin(r*1.2)*6,Math.max(.01,s)*mix(1.08,.92,c),(1-s)*-40+sin(r*.9)*1.4);V(E.anel,s>.02?1:0)}
+ for(let k=0;k<6;k++){const s=P0+11.2+k*.12,u=p(T,s,s+.42),qd=u<1?u*u:1,am=T>s+.42&&T<s+.72?sin((T-s-.42)/.3*Math.PI)*.12:0,o=io(p(T,P0+14.4+k*.04,P0+15.2+k*.04));S(E['l'+k],540+LX[k]*LK,mix(-300,1500,qd)+(k%2?10:-6)+o*1000,LK*(1+am),(k%2?3:-3),LK*(1-am));V(E['l'+k],T>s&&o<1?1:0)}
+ {const s=back(p(T,P0+12.1,P0+12.6));S(E.ano,540,1662,Math.max(.01,mix(.7,1,s)),-2);V(E.ano,s>0?p(T,P0+12.1,P0+12.3)*(1-p(T,P0+14.3,P0+14.7)):0)}
+ CF.forEach((e,k)=>{const u=(T-P0-11)*(.24+q(k,.377)*.13)-q(k)*.3;S(e,540-meia+q(k,.7548)*2*meia+sin(r*2+k)*34,topo-60+u*(2100-topo*2),1,k*50+r*110,sin(r*3+k)||.01);V(e,u>0&&u<1&&T<P0+18.5?1:0)});
+ // pedra com os dados
+ {const s=back(p(T,P0+15.3,P0+16.15));S(E.laj2,540,mix(2500,984,s),1,(1-s)*-4);V(E.laj2,s>0?1:0)}
+ DET.forEach((e,k)=>{const s=P0+15.85+k*.13,u=p(T,s,s+.5);S(e,540,DY[k]+(1-sai(u))*30);V(e,u)});{const u=p(T,P0+16.6,P0+17.1);S(E.bot,540,1178+(1-sai(u))*30);V(E.bot,u)}
+ {const u=sai(p(T,P0+16,P0+17.5));S(E.ste,mix(-900,-16,u),1392-Math.abs(sin(r*2.2))*(u<1?10:2),.55,sin(r*1.7)*.6);S(E.tri,mix(1500,556,u),1420-Math.abs(sin(r*2.2+1))*(u<1?10:2),.53,sin(r*1.5+1)*.6);V(E.ste,u>0?1:0);V(E.tri,u>0?1:0)}
+ // portão: as folhas de madeira giram para dentro e a gente entra
+ const pz=1+z*1.9;S(E.port,540-540*pz+sin(r*61)*q0,1000-1000*pz+sin(r*73)*q0,pz);V(E.port,1-p(z,.55,.95));
+ S(E.mu0,-20,250);S(E.mu1,1080+1520,250);S(E.po0,6,170);S(E.po1,1074,170);S(E.porte,0,330,mix(1,.12,a),0,1);S(E.portd,1080,330,mix(1,.12,a),0,1);
+ const fe=1-p(T,P0+.1,P0+.5);S(E.escudo,540,860+(1-fe)*0,mix(1.5,1,fe)*(1+.012*sin(r*2.4)),sin(r*1.3)*1.6);V(E.escudo,fe);S(E.plc,540,262,1.04,sin(r*1.1)*.7);
+ // folhagem
+ FL.forEach(([,x,y,s,g,l],i)=>{const cima=y<0,ab=z*l*(cima?60:90);S(E['fl'+i],x+l*(meia-540)+ab,y+(cima?topo:-topo)+(cima?-70*(1-z):60*z),s*mix(1,1.12,z),g+sin(r*1.1+i*1.4)*2.2);})
+}
+
+// música: "Dinossauros", do Mundo Bita, no tocador oficial do Spotify
+const FAIXA='spotify:track:2c9JSOnIet8d2SIL0BZfhN';let sp=null,pronto=false,quer=false,toca=false,falhou=false,entrou=false;
+// a prévia (quem não tem conta) já abre no segundo 5, na entrada do refrão; o Spotify só aceita segundos inteiros.
+// na música completa (quem tem conta) o refrão fica em 24,8 s
+const INICIO=5,REFRAO=24.8;
+// a prévia acaba no meio de uma frase: paramos antes, na pausa do fim do refrão, e a natureza some aos poucos
+const PAUSA=25380,mata=new Audio('fim.mp3');mata.preload='auto';let acabou=false,relogio=0;
+const encerra=()=>{if(acabou||!toca||!aberto)return;acabou=true;sp.pause();mata.muted=false;mata.currentTime=0;mata.play().catch(()=>{})};
+const falha=()=>{if(pronto)return;falhou=true;if(aberto){$('aviso').textContent='Ouvir a música no Spotify';$('aviso').style.pointerEvents='';$('aviso').hidden=false}};
+const som=()=>{quer=true;$('tv').classList.remove('fora');if(falhou)return falha();if(pronto)sp.play();setTimeout(()=>{if(!toca&&!falhou&&aberto){$('aviso').style.pointerEvents='none';$('aviso').hidden=false;$('tela').classList.add('grande')}},3000)};
+window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:FAIXA,width:290,height:80,startAt:INICIO},c=>{sp=c;
+ c.addListener('ready',()=>{pronto=true;if(quer)c.play()});
+ c.addListener('playback_update',e=>{if(!entrou&&e.data.duration>0&&!e.data.isPaused){entrou=true;if(e.data.duration>60000)c.seek(REFRAO)}toca=!e.data.isPaused;clearTimeout(relogio);if(toca&&!acabou&&e.data.duration<60000&&e.data.position<PAUSA)relogio=setTimeout(encerra,PAUSA-e.data.position);if(toca){$('aviso').hidden=true;$('tela').classList.remove('grande')}})});
+{const a=document.createElement('script');a.src='https://open.spotify.com/embed/iframe-api/v1';a.async=true;a.onerror=falha;document.head.append(a);setTimeout(falha,15000)}
+
+
+$('ui').innerHTML=`<button id="rever" aria-label="Ver de novo" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>`;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let aberto=false,chegou=false;
+let ac=null,rug=null,rugiu=false;const carregaRugido=fetch('rugido.mp3').then(x=>x.arrayBuffer()).catch(()=>null);
+const liga=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!rug)carregaRugido.then(b=>b&&ac.decodeAudioData(b.slice(0),d=>rug=d,()=>{}))}catch{}};
+const ruge=()=>{if(!ac||!rug)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=rug;g.gain.value=.7;n.connect(g).connect(ac.destination);n.start();window.__rugiu=(window.__rugiu||0)+1};
+$('rever').onclick=()=>{ini=null;t=0;aberto=false;$('aviso').hidden=true;$('tela').classList.remove('grande');$('tv').classList.add('fora');quer=false;toca=false;clearTimeout(relogio);mata.pause();if(sp){pronto=false;sp.loadUri(FAIXA,false,INICIO)}};
+const toque=()=>{if(aberto||calmo||t<=1.1)return;aberto=true;rugiu=false;liga();entrou=acabou=false;mata.muted=true;mata.play().then(()=>{if(!acabou){mata.pause();mata.currentTime=0}}).catch(()=>{});som()};$('janela').addEventListener('click',toque);
+// só começa quando todos os desenhos chegaram (ou depois de 8 s, em internet muito lenta)
+const mostra=()=>{chegou=true;palco.classList.add('pronto')};E.dica.id='dica';window.__e=E;Promise.all([...palco.querySelectorAll('img')].map(e=>e.decode().catch(()=>{}))).then(mostra);setTimeout(mostra,8000);
+const loop=n=>{const r=n/1000;if(!trava){if(ini===null||!chegou)ini=r;t=calmo?FIM:Math.min(FIM,r-ini);if(!aberto&&!calmo&&t>P0){ini=r-P0;t=P0}draw(t,calmo?1:r);if(aberto&&!rugiu&&t>P0+9.5){rugiu=true;ruge()}const k=aberto||calmo?0:p(t,1.2,1.6);V(E.dica,k);S(E.dica,540,1330,1+.03*sin(r*4));$('rever').hidden=t<P0+18;palco.style.cursor=k?'pointer':''}requestAnimationFrame(loop)};
+window.quadro=(a,r=a)=>{trava=true;V(E.dica,0);draw(Math.min(FIM,a),r)};
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
