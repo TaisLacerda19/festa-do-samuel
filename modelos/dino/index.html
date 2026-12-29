@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Festa do Samuel 🦕</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#BFE6DC">
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Festa do Samuel 🦕"><meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir."><meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/dino/"><meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/dino/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦕%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="../base.css"><style>:root{--fundo:#BFE6DC;--lado:#8FD0B8;--foco:#4A1522}
+#nuvem>i{animation:vento 9s cubic-bezier(.45,0,.55,1) infinite alternate}#nuvem2>i{animation:vento 13s cubic-bezier(.45,0,.55,1) -5s infinite alternate}
+#a_cauda>i,#b_cauda>i{transform-origin:20% 90%;animation:rabo 1.5s cubic-bezier(.45,0,.55,1) infinite alternate}
+#a_corpo>i,#a_foto>i{animation:respira 1.7s cubic-bezier(.45,0,.55,1) infinite alternate}#a_corpo>i{transform-origin:50% 100%}#a_foto>i{animation-name:respiraF}
+.z{opacity:0;animation:zz 2.6s cubic-bezier(.23,1,.32,1) infinite}.z:nth-of-type(2){animation-delay:.85s}.z:nth-of-type(3){animation-delay:1.7s}
+#acordar>i,#abrir>i{animation:chama 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.cab .acord,.cab .rug{display:none}.cab.desperto .dorme{display:none}.cab.desperto .acord{display:block}.cab.rugindo .bf{display:none}.cab.rugindo .rug{display:block}
+.pisca{transform-box:fill-box;transform-origin:center;animation:pisca 4.2s linear infinite}
+@keyframes vento{to{transform:translateX(70px)}}@keyframes rabo{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}@keyframes respira{to{transform:scaleY(1.012)}}@keyframes respiraF{to{transform:translateY(-5px)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,30px) scale(.8)}30%{opacity:1}100%{opacity:0;transform:translate(60px,-120px) scale(1.25)}}
+@keyframes chama{0%,60%,100%{transform:none}72%{transform:scale(1.05)}84%{transform:scale(.99)}}@keyframes pisca{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.z{animation:none;opacity:1}.pisca{animation:none}}
+</style></head><body><main id="janela"><div id="palco"></div></main>
+<button id="rever" hidden aria-label="Ver de novo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.6 14.5A8 8 0 1 0 6 6.8L4 10"/></svg></button>
+<script type="module">
+import P from './pecas.js';import{peca,vai,pronto,espera,arrasta,segue,confete,rugido,rever,musica,visivel,pula,E,ZAP,MAPA,calmo}from'../base.js';
+const Q=Object.fromEntries(P.map(p=>[p.n,p])),B='button',C=['#1F7F6B','#FFD25E','#EE5A3C','#FFF3DC','#FF8F73'];
+const cab=(n,x,y,lado)=>({n,x:x-260,y:y-330,w:620,h:520,a:'b',svg:`<svg viewBox="${x-260} ${y-330} 620 520" class="cab"><g transform="translate(${x} ${y}) scale(${1.12*lado} 1.12)"><path d="M-130,40 C-150,-70 -70,-135 40,-130 C120,-126 150,-80 215,-62 C285,-44 300,20 262,66 C222,112 110,118 20,112 C-70,108 -120,90 -130,40Z" fill="#EE5A3C"/><g class="dorme"><path d="M8,-40 Q38,-14 68,-40" fill="none" stroke="#4A1522" stroke-width="11" stroke-linecap="round"/></g><g class="acord"><g class="pisca"><circle cx="38" cy="-42" r="28" fill="#4A1522"/><circle class="brilho" cx="47" cy="-52" r="10" fill="#fff"/></g></g><ellipse cx="246" cy="-20" rx="8" ry="12" fill="#C93F2A"/><path class="bf" d="M120,58 Q190,86 258,34" fill="none" stroke="#4A1522" stroke-width="11" stroke-linecap="round"/><g class="rug"><path d="M112,48 Q190,60 262,22 Q276,96 206,116 Q136,126 112,48Z" fill="#4A1522"/><path d="M142,92 Q188,74 240,78 Q226,108 200,114 Q164,118 142,92Z" fill="#FF8F73"/><path d="M150,53 l14,20 l16,-19Z M206,45 l16,18 l12,-26Z" fill="#fff"/></g><ellipse cx="92" cy="32" rx="32" ry="20" fill="#FF8F73"/></g></svg>`});
+const chapeu=n=>({n,x:0,y:0,w:190,h:250,a:'b',svg:`<svg viewBox="-95 -200 190 250"><path d="M-62,0 L-6,-150 Q0,-162 6,-150 L62,0 Q0,24 -62,0Z" fill="#1F7F6B"/><path d="M-47,-38 Q0,-16 47,-38 L36,-70 Q0,-52 -36,-70Z M-25,-98 Q0,-86 25,-98 L15,-124 Q0,-116 -15,-124Z" fill="#FFD25E"/><circle cy="-158" r="24" fill="#FFD25E"/></svg>`});
+peca(Q.sol);peca({...Q.nuvem,n:'nuvem',img:'nuvem',x:560,y:80},{v:{s:.95}});peca({...Q.nuvem,n:'nuvem2',img:'nuvem',x:700,y:310},{v:{s:1.35}});peca(Q.morro);
+/* cena 1 */
+const A=['a_cauda','a_corpo'].map(n=>peca(Q[n],{org:[555,1810],cls:n=='a_corpo'?'dino':''}));
+const ca=peca(cab('cabA',280,430,1),{org:[240,520],v:{r:13,y:26}}),ha=peca({...chapeu('chA'),x:150,y:120},{org:[245,320],v:{r:-12,y:-420,o:0}});
+const fa=peca(Q.a_foto,{cls:'dino'});
+const zs=peca({n:'zs',x:430,y:300,w:300,h:260,a:'b',svg:`<svg viewBox="0 0 300 260" fill="#1F7F6B" font-family="Verdana,sans-serif" font-weight="700"><text class="z" x="20" y="230" font-size="64">z</text><text class="z" x="60" y="200" font-size="84">z</text><text class="z" x="110" y="170" font-size="108">Z</text></svg>`});
+peca(Q.a_sono);for(const n of['a_conv','a_nome','a_anos'])peca(Q[n],{v:{o:0,s:.94,y:30}});
+/* cena 2 */
+const cena2=['b_corpo'].map(n=>peca(Q[n],{org:[540,1830],v:{o:0,s:.9,y:120}}));
+const cb=peca(cab('cabB',720,360,-1),{org:[770,480],cls:'',v:{o:0,s:.9,y:120}}),hb=peca({...chapeu('chB'),x:653,y:30},{org:[748,230],v:{o:0,r:10,y:-300}});cb.style.left='360px';cb.querySelector('svg').setAttribute('viewBox','360 30 620 520');cb.style.transformOrigin='410px 450px';
+const info=['b_titulo','b_data','b_local'].map(n=>peca(Q[n],{v:{o:0,y:40,s:.96}}));const fb=peca(Q.b_foto,{cls:'dino',v:{o:0,s:.8}});
+const bt=[peca(Q.b_confirmar,{tag:'a',href:ZAP,v:{o:0,y:40,s:.96}}),peca(Q.b_mapa,{tag:'a',href:MAPA,v:{o:0,y:40,s:.96}})];
+peca(Q.mato);const b1=peca(Q.acordar,{tag:B}),b2=peca(Q.abrir,{tag:B,v:{o:0,s:.94}});
+const olha=c=>c.querySelector('.cab').classList;let fase=0,ocupado=false;
+async function ruge(c,forca=1){olha(c).add('rugindo');rugido(.75*forca,1.05);await vai(c,{r:c.v.r-7},{dur:.22,b:0});await espera(calmo?.5:.55);olha(c).remove('rugindo');vai(c,{r:c.v.r+7},{dur:.5,b:.3})}
+async function acorda(){if(fase)return;fase=1;zs.hidden=true;vai(b1,{o:0,s:.95},{dur:.18,b:0});vai(E.a_sono,{o:0,y:-24},{dur:.2,b:0});olha(ca).add('desperto');
+ vai(ca,{r:0,y:0},{dur:.5,b:.35});await espera(.3);ruge(ca);confete(560,330,C,30,'b');vai(ha,{y:0,o:1},{dur:.55,b:.3,atraso:.12});
+ vai(E.a_conv,{o:1,s:1,y:0},{dur:.5,b:.1,atraso:.45});vai(E.a_nome,{o:1,s:1,y:0},{dur:.55,b:.28,atraso:.55});vai(E.a_anos,{o:1,s:1,y:0},{dur:.55,b:.28,atraso:.63});await vai(b2,{o:1,s:1},{dur:.4,b:.15,atraso:1.1});if(fase==1)fase=2}
+async function abre(){if(fase<1||fase>2||!visivel(b2))return;fase=3;musica();vai(b2,{o:0,s:.95},{dur:.18,b:0});for(const n of['a_conv','a_nome','a_anos'])vai(E[n],{o:0,y:-30},{dur:.2,b:0});
+ for(const e of A)vai(e,{s:1.12,o:0,y:60},{dur:.26,b:0});vai(fa,{x:-270,y:-845,s:.645},{dur:.7,b:.12});vai(ca,{x:120,y:-60,o:0},{dur:.3,b:0});vai(ha,{x:120,y:-60,o:0},{dur:.3,b:0});
+ for(const e of cena2)vai(e,{o:1,s:1,y:0},{dur:.6,b:.14,atraso:.12});olha(cb).add('desperto');vai(cb,{o:1,s:1,y:0},{dur:.6,b:.14,atraso:.12});vai(hb,{o:1,y:0},{dur:.55,b:.3,atraso:.55});
+ [...info,...bt].forEach((e,i)=>vai(e,{o:1,y:0,s:1},{dur:.5,b:.12,atraso:.5+i*.07}));await espera(1.15);vai(fb,{o:1,s:1},{dur:.01,b:0});await espera(.08);fa.hidden=true;fase=4;rever()}
+b1.onclick=acorda;b2.onclick=abre;
+/* o dino é brinquedo: tocar nele faz rugir e pular */
+async function brinca(){if(fase==0)return acorda();if(ocupado||fase==1||fase==3)return;ocupado=true;if(fase==4){pula(cb,34);pula(hb,60);ruge(cb);confete(748,150,C,16,'b')}else{pula(ha,70);ruge(ca);confete(240,250,C,16,'b')}await espera(1.1);ocupado=false}
+for(const e of[...document.querySelectorAll('.dino'),ca,cb,cena2[0]]){e.classList.remove('solto');e.style.cursor='pointer';arrasta(e,{toque:brinca})}
+const br=[...document.querySelectorAll('.brilho')];segue((x,y)=>{br[0].setAttribute('transform',`translate(${x*8} ${y*8})`);br[1].setAttribute('transform',`translate(${-x*8} ${y*8})`)});
+window.__m={acorda,abre,fase:()=>fase};pronto(['sol','nuvem','morro','a_cauda','a_corpo','a_foto','a_sono','mato','acordar']);
+</script></body></html>

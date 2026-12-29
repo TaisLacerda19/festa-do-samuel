@@ -1,0 +1,29 @@
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--lado)}
+#janela{position:fixed;inset:0;margin:0 auto;overflow:hidden;background:var(--fundo);touch-action:none}
+#palco{position:absolute;left:0;top:0;width:1080px;transform-origin:0 0;opacity:0;transition:opacity .3s ease}
+#palco.pronto{opacity:1}
+.p{position:absolute;display:block;margin:0;padding:0;border:0;background:none;color:inherit;transform-origin:50% 50%}
+.p>i{display:block;width:100%;height:100%;transform-origin:inherit}
+.p img,.p svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.p[hidden]{display:none}
+.p.solto{pointer-events:none}
+a.p,button.p{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-appearance:none;appearance:none}
+a.p>i,button.p>i{transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+a.p:active>i,button.p:active>i{transform:scale(.965)}
+.pega{cursor:grab;touch-action:none}.pega:active{cursor:grabbing}
+:focus-visible{outline:8px solid var(--foco);outline-offset:6px;border-radius:40px}
+#rever{position:fixed;z-index:5;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#ffffffe6;color:#222;display:grid;place-items:center;touch-action:manipulation;transition:transform 140ms cubic-bezier(.23,1,.32,1),opacity .2s ease}
+#rever:active{transform:scale(.94)}#rever[hidden]{display:none}
+.conf{position:absolute;z-index:2000;left:0;top:0;width:22px;height:32px;border-radius:5px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.p>i{animation:none!important}}
+/* tocador oficial do Spotify: pequeno no canto, só aparece quando a música começa */
+#tv{position:fixed;z-index:4;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));transition:opacity .3s ease,transform .4s cubic-bezier(.23,1,.32,1)}
+#tv.fora{opacity:0;transform:translateY(12px);pointer-events:none}
+#tela{position:absolute;left:0;bottom:0;width:290px;height:80px;transform:scale(.54);transform-origin:left bottom;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+#tela.grande{transform:none}#tela iframe{display:block;width:290px;height:80px;border:0;border-radius:12px}
+#ouvir{position:absolute;left:0;bottom:90px;white-space:nowrap;background:var(--foco);color:#fff;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:20px;text-decoration:none}#ouvir[hidden]{display:none}
+a.p::after,button.p::after{content:"";position:absolute;inset:-14px 0}
+@media(prefers-reduced-motion:reduce){#tv,#tela{transition:opacity .2s ease}}
+#janela::before{content:"Abrindo o convite…";position:absolute;inset:0;display:grid;place-items:center;font:600 17px system-ui,sans-serif;color:var(--foco);opacity:0;animation:carrega .3s ease .7s forwards}
+@keyframes carrega{to{opacity:.8}}#janela:has(#palco.pronto)::before{display:none}
