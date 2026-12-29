@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Festa do Samuel</title>
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Festa do Samuel 🦕">
+<meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/balao/">
+<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/balao/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/l0.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#BDE6E6">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ameixa:#4A2C40;--coral:#CF4636;--mar:#1F6C77}
+*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#BDE6E6}
+[hidden]{display:none!important}
+#janela{position:fixed;inset:0;overflow:hidden}.ceu{position:fixed;inset:0}#ceu1{background:linear-gradient(#BDE6E6,#E4F3DF 55%,#FFF3CF)}#ceu2{background:linear-gradient(#9FD0EA,#CFE3F4 50%,#FBE3EA)}#ceu3{background:linear-gradient(#FFD9C6,#FFECD2 45%,#FFF6E0)}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+.p{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.p>img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.t{position:absolute;left:-540px;width:1080px;text-align:center;white-space:nowrap;line-height:1;color:var(--ameixa);font-family:"Baloo 2",sans-serif;font-weight:700;margin:0}
+.g{font-family:"Mochiy Pop One","Baloo 2",sans-serif;font-weight:400}
+.b{position:absolute;display:flex;align-items:center;justify-content:center;height:120px;border:0;border-radius:60px;font:700 46px/1 "Baloo 2",sans-serif;color:#fff;text-decoration:none;white-space:nowrap;touch-action:manipulation;cursor:pointer;transition:scale .13s cubic-bezier(.23,1,.32,1);padding:6px 0 0}
+.b:active{scale:.97}.b:focus-visible{outline:8px solid var(--ameixa);outline-offset:6px}
+.conf{position:absolute;left:0;top:0;width:22px;height:22px;will-change:transform}
+.ui{position:fixed;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.ui button{height:44px;width:44px;padding:10px;border:0;border-radius:22px;background:#FFE6D2;color:#4A2C40;cursor:pointer;touch-action:manipulation}
+.ui button:focus-visible{outline:3px solid #4A2C40;outline-offset:2px}
+.ui svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* "Dinossauros", do Mundo Bita, no tocador oficial do Spotify */
+#tv{position:fixed;left:12px;right:12px;bottom:12px;height:0;transition:opacity .5s}
+#tv.fora{opacity:0;pointer-events:none}
+/* tocador inteiro, reduzido no cantinho; cresce só quando é preciso tocar no play */
+#tela{position:absolute;left:0;bottom:0;width:290px;height:80px;transform:scale(.54);transform-origin:left bottom;transition:transform .4s}
+#tela.grande{transform:none}#tela iframe{display:block;width:290px;height:80px;border:0;border-radius:12px}
+#aviso{position:fixed;left:12px;bottom:102px;white-space:nowrap;background:#CF4636;color:#fff;font:700 15px "Baloo 2",sans-serif;padding:9px 16px;border-radius:20px;text-decoration:none}
+#tv .ui{position:absolute;left:auto;right:0;bottom:0}#tv #rever{margin:0}
+@media(prefers-reduced-motion:reduce){#tv,#tela,.b{transition:none}}
+</style>
+</head>
+<body>
+<div class="ceu" id="ceu3"></div><div class="ceu" id="ceu2"></div><div class="ceu" id="ceu1"></div>
+<main id="janela"><div id="palco"></div></main>
+<div id="tv" class="fora"><div id="tela"><div id="sp"></div></div><div class="ui" id="ui"></div></div>
+<a id="aviso" hidden href="https://open.spotify.com/track/2c9JSOnIet8d2SIL0BZfhN" target="_blank" rel="noopener">Toque no play para ouvir a música</a>
+<script type="module">
+import PECAS from './pecas.js';
+/* ====== DADOS DO CONVITE ====== */
+const C={nome:'Samuel',data:'2027-02-27',hora:'das 15h às 19h30',local:'Salão de Festas',rua:"Rua Espigão d'Oeste, 103",bairro:'Jd. das Graças',whatsapp:'5511992089141'};
+const $=i=>document.getElementById(i),sin=Math.sin,cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*x*(x*(x*6-15)+10),sai=x=>1-(1-x)**3,back=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,k)=>a+(b-a)*k;
+const dt=new Date(C.data+'T12:00'),sem=dt.toLocaleDateString('pt-BR',{weekday:'long'}),dia=sem[0].toUpperCase()+sem.slice(1)+', '+dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+const palco=$('palco'),M=Object.fromEntries(PECAS.map(o=>[o.n,o])),E={};
+const novo=(id,html='',pai=palco)=>{const e=document.createElement('div');e.className='p';e.innerHTML=html;pai.append(e);return E[id]=e};
+const peca=(id,n=id,pai)=>{const o=M[n];return novo(id,`<img src="img/${n}.webp" alt="" decoding="sync" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px">`,pai)};
+const tx=(y,z,txt,cls='',cor='')=>`<p class="t ${cls}" style="top:${y-z*.5}px;font-size:${z}px;${cor?'color:'+cor:''}">${txt}</p>`;
+const S=(e,x,y,s=1,r=0,sy=s)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)},${sy.toFixed(4)})`};
+const V=(e,v)=>{v=v<.01?0:v>.99?1:v;if(e.v!==v){e.v=v;e.style.opacity=v;e.style.visibility=v?'visible':'hidden'}};
+
+// de trás para a frente
+peca('arco');const NUV=[[120,420,.62,.35,0],[985,390,.7,.5,0],[-700,380,1,.45,0],[1750,520,1.1,.4,0],[-1250,700,.8,.5,0],[2300,260,.9,.4,0],[930,-420,.95,.8,0],[110,-900,1.1,.95,0],[980,-1250,.7,.7,0],[-600,-700,1.2,.8,0],[1700,-900,1.2,.8,0]];NUV.forEach((_,i)=>peca('nv'+i,'nuvem'));
+peca('campo');peca('ste');peca('tri');peca('voa','pte');
+for(let i=0;i<6;i++)peca('l'+i);
+novo('bal');peca('balao','balao',E.bal);peca('selo','selo',E.bal);peca('foto','foto',E.bal);novo('nacele','',E.bal);peca('turma','turma',E.nacele);peca('cesto','cesto',E.nacele);
+novo('carta');peca('bra','bra',E.carta);peca('nuvemg','nuvemg',E.carta);novo('cartaT',tx(-62,64,'Você foi convidado')+tx(8,64,'para a festa mais')+tx(120,124,'esperada!','g','var(--coral)'),E.carta);novo('zz',`<p class="t g" style="font-size:54px;left:0;width:60px;color:#7F68CC">z</p>`,E.carta);
+peca('pe0','nuvem');peca('pe1','nuvem');peca('banco');peca('bra2','bra');peca('bolo');peca('tri2','tri');
+novo('abre',tx(0,74,'Tem festa chegando!','g','var(--mar)'));novo('vem',tx(0,66,'Vem aí o primeiro')+tx(76,66,'aninho do'));
+const DET=[tx(0,92,'Festa do '+C.nome,'g','var(--coral)'),tx(0,70,dia),tx(0,58,C.hora),tx(0,58,C.local,'','var(--mar)'),tx(-30,50,C.rua)+tx(28,50,C.bairro)].map((h,i)=>novo('d'+i,h)),DY=[872,984,1056,1138,1230];
+novo('bot',`<a class="b" id="bSim" target="_blank" rel="noopener" style="left:-440px;width:502px;background:var(--coral)">Confirmar presença</a><a class="b" id="bMapa" target="_blank" rel="noopener" style="left:86px;width:354px;background:var(--mar)">Ver no mapa</a>`);
+novo('dica',`<button class="b" id="abrir" style="left:-260px;top:-60px;width:520px;font-size:52px;background:var(--coral)">Toque para abrir</button>`);
+$('bSim').href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`Oi! Confirmo presença no aniversário do ${C.nome}!`);$('bMapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${C.rua}, ${C.bairro.replace('Jd.','Jardim')}`);
+const q=(i,k=.618)=>(i*k)%1,CF=Array.from({length:40},(_,i)=>{const e=document.createElement('i');e.className='conf';e.style.cssText=`background:${['#F7836D','#FFD877','#5BB9C4','#B4A2E6','#8FD0A8'][i%5]};border-radius:${i%2?'50%':'5px'};${i%3?'':'height:34px;width:14px'}`;palco.insertBefore(e,E.bal);return e});
+
+let meia=540,topo=0,t=0,ini=null,trava=false;
+const tela=()=>{const w=$('janela').clientWidth,h=$('janela').clientHeight,k=Math.min(w/1080,h/1920);palco.style.transform=`translate(${(w-1080*k)/2}px,${(h-1920*k)/2}px) scale(${k})`;meia=w/2/k;topo=960-h/2/k};addEventListener('resize',tela);tela();
+
+/* o passeio: campinho (0) → nuvens (1) → foto no céu (2) → arco-íris (3) */
+const P0=2,FIM=21,BAL=[[540,650,1],[346,520,.7],[540,728,1.14],[540,318,.72]];
+function draw(T,r){
+ const a=io(p(T,P0+.5,P0+3.4)),b=io(p(T,P0+6.7,P0+8.7)),c=io(p(T,P0+13.6,P0+15.6)),cam=a+b+c,entra=back(p(T,.1,1.2));
+ V($('ceu1'),1-a);V($('ceu2'),1-c);
+ // campinho desce quando o balão sobe
+ const g=a*1500;S(E.campo,540,1330+g+(1-sai(p(T,0,.9)))*300);V(E.campo,a<.98?1:0);
+ S(E.ste,232+sin(r*2.4)*5,1664+g-Math.abs(sin(r*2.4))*5,.68*mix(.9,1,entra),sin(r*2.4)*1.6);S(E.tri,846,1700+g,.68*mix(.9,1,entra),0,.68*mix(.9,1,entra)*(1+.018*sin(r*2.8)));for(const n of['ste','tri'])V(E[n],a<.98?p(T,.2,.6):0);
+ NUV.forEach(([x,y,s,k],i)=>{const e=E['nv'+i],yy=y+(a*1100+b*900+c*500)*k;S(e,x+sin(r*.25+i*2)*26,yy,s);V(e,yy<2300&&yy>-500?1-c*.0:0)});
+ // balão
+ const i=Math.min(2,Math.floor(cam)),f=cam-i,A=BAL[i],B=BAL[i+1],bx=mix(A[0],B[0],f),by=mix(A[1],B[1],f)-(1-sai(p(T,0,1.3)))*1300-sin(a*Math.PI)*90,bs=mix(A[2],B[2],f),sol=.35+.65*a;
+ S(E.bal,bx+sin(r*.7)*9*sol,by+sin(r*1.25)*11*sol,bs,sin(r*.8)*1.5*sol+sin(a*Math.PI)*-3+sin(b*Math.PI)*4);
+ S(E.nacele,0,440,1,sin(r*.8-.7)*2*sol);S(E.turma,sin(r*1.7)*3,-82+sin(r*2.6)*5);
+ const v=p(T,P0+8.2,P0+9.3),gi=Math.cos(io(v)*Math.PI);S(E.selo,0,-62,Math.max(.001,gi),0,1);V(E.selo,gi>0?1:0);S(E.foto,0,-62,Math.max(.001,-gi),0,1);V(E.foto,gi<0?1:0);
+ // abertura
+ const h=sai(p(T,.7,1.3))*(1-p(T,P0+.2,P0+.7));S(E.abre,540,192-(1-h)*30);V(E.abre,h);
+ // nuvem com o recado
+ const cy=mix(-900,1330,sai(p(T,P0+1.6,P0+3.6)))+b*1500;S(E.carta,540,cy+sin(r*1.1)*9);V(E.carta,T>P0+1.5&&b<.98?1:0);S(E.bra,208,-306+sin(r*1.5)*2,.78,0,.78*(1+.016*sin(r*1.5)));S(E.cartaT,0,-20);
+ {const u=(r%2.6)/2.6;S(E.zz,392+sin(u*5)*16,-440-u*120,.6+u*.7,-10+u*20);V(E.zz,sin(u*Math.PI))}
+ // o voador passa com o presente
+ {const u=p(T,P0+8.6,P0+13.4),x=mix(-meia-300,meia+300,u)+540;S(E.voa,c>.3?906+sin(r*.8)*16:x,c>.3?mix(-300,520,sai(p(c,.3,1)))+sin(r*1.3)*14:360+sin(r*1.6)*46,c>.3?.4:.66,sin(r*1.3)*4);V(E.voa,(u>0&&u<1)||c>.3?1:0);E.voa.firstChild.style.transform=''}
+ // foto e nome
+ const n=sai(p(T,P0+8.9,P0+9.6))*(1-p(T,P0+13.4,P0+13.9));S(E.vem,540,126-(1-n)*30);V(E.vem,n);
+ for(let k=0;k<6;k++){const e=E['l'+k],s=P0+9.3+k*.16,u=back(p(T,s,s+1.1)),o=io(p(T,P0+13.3+k*.07,P0+14.7+k*.07));S(e,540+(k-2.5)*170+sin(r*1.1+k*1.3)*7,mix(2250,1580+(k%2)*46,u)-o*2300+sin(r*1.5+k)*10,.93,sin(r*1.2+k*.9)*3.4);V(e,T>s&&o<.99?1:0)}
+ CF.forEach((e,k)=>{const u=(T-P0-9.2)*(.2+q(k,.377)*.12)-q(k)*.35;S(e,540-meia+q(k,.7548)*2*meia+sin(r*2+k)*34,topo-60+u*(2100-topo*2),1,k*50+r*110,sin(r*3+k)||.01);V(e,u>0&&u<1&&T<P0+18?1:0)});
+ // chegada no arco-íris
+ const ar=sai(p(c,.35,1));S(E.arco,540,790+(1-ar)*500,.86*mix(.86,1,ar));V(E.arco,p(c,.35,.7));
+ S(E.pe0,112,790+(1-ar)*600+sin(r)*4,.56);S(E.pe1,968,790+(1-ar)*600+sin(r+1)*4,.56);V(E.pe0,c>.3?1:0);V(E.pe1,c>.3?1:0);
+ const bk=sai(p(T,P0+14.6,P0+16));S(E.banco,540,1500+(1-bk)*900);V(E.banco,bk);
+ [['bra2',246,1652,.66,0],['bolo',560,1690,.76,.12],['tri2',862,1682,.7,.24]].forEach(([m,x,y,s,d])=>{const u=back(p(T,P0+15.2+d,P0+16.1+d));S(E[m],x,y+(1-u)*560,s,m=='bolo'?0:sin(r*1.4+x)*.9,s*(1+.015*sin(r*(m=='tri2'?2.8:1.5))));V(E[m],u>0?1:0)});
+ DET.forEach((e,k)=>{const s=P0+15.6+k*.14,u=p(T,s,s+.6);S(e,540,DY[k]+(1-sai(u))*40);V(e,u)});
+ {const u=p(T,P0+16.4,P0+17);S(E.bot,540,1316+(1-sai(u))*40);V(E.bot,u)}
+}
+
+// música: "Dinossauros", do Mundo Bita, no tocador oficial do Spotify
+const FAIXA='spotify:track:2c9JSOnIet8d2SIL0BZfhN';let sp=null,pronto=false,quer=false,toca=false,falhou=false,entrou=false;
+// a prévia (quem não tem conta) já abre no segundo 5, na entrada do refrão; o Spotify só aceita segundos inteiros.
+// na música completa (quem tem conta) o refrão fica em 24,8 s
+const INICIO=5,REFRAO=24.8;
+// a prévia acaba no meio de uma frase: paramos antes, na pausa do fim do refrão, e a natureza some aos poucos
+const PAUSA=25380,mata=new Audio('fim.mp3');mata.preload='auto';let acabou=false,relogio=0;
+const encerra=()=>{if(acabou||!toca||!aberto)return;acabou=true;sp.pause();mata.muted=false;mata.currentTime=0;mata.play().catch(()=>{})};
+const falha=()=>{if(pronto)return;falhou=true;if(aberto){$('aviso').textContent='Ouvir a música no Spotify';$('aviso').style.pointerEvents='';$('aviso').hidden=false}};
+const som=()=>{quer=true;$('tv').classList.remove('fora');if(falhou)return falha();if(pronto)sp.play();setTimeout(()=>{if(!toca&&!falhou&&aberto){$('aviso').style.pointerEvents='none';$('aviso').hidden=false;$('tela').classList.add('grande')}},3000)};
+window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:FAIXA,width:290,height:80,startAt:INICIO},c=>{sp=c;
+ c.addListener('ready',()=>{pronto=true;if(quer)c.play()});
+ c.addListener('playback_update',e=>{if(!entrou&&e.data.duration>0&&!e.data.isPaused){entrou=true;if(e.data.duration>60000)c.seek(REFRAO)}toca=!e.data.isPaused;clearTimeout(relogio);if(toca&&!acabou&&e.data.duration<60000&&e.data.position<PAUSA)relogio=setTimeout(encerra,PAUSA-e.data.position);if(toca){$('aviso').hidden=true;$('tela').classList.remove('grande')}})});
+{const a=document.createElement('script');a.src='https://open.spotify.com/embed/iframe-api/v1';a.async=true;a.onerror=falha;document.head.append(a);setTimeout(falha,15000)}
+
+
+$('ui').innerHTML=`<button id="rever" aria-label="Ver de novo" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>`;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let aberto=false,chegou=false;
+$('rever').onclick=()=>{ini=null;t=0;aberto=false;$('aviso').hidden=true;$('tela').classList.remove('grande');$('tv').classList.add('fora');quer=false;toca=false;clearTimeout(relogio);mata.pause();if(sp){pronto=false;sp.loadUri(FAIXA,false,INICIO)}};
+const toque=()=>{if(aberto||calmo||t<=1.1)return;aberto=true;entrou=acabou=false;mata.muted=true;mata.play().then(()=>{if(!acabou){mata.pause();mata.currentTime=0}}).catch(()=>{});som()};$('janela').addEventListener('click',toque);
+// só começa quando todos os desenhos chegaram (ou depois de 8 s, em internet muito lenta)
+const mostra=()=>{chegou=true;palco.classList.add('pronto')};E.dica.id='dica';window.__e=E;Promise.all([...palco.querySelectorAll('img')].map(e=>e.decode().catch(()=>{}))).then(mostra);setTimeout(mostra,8000);
+const loop=n=>{const r=n/1000;if(!trava){if(ini===null||!chegou)ini=r;t=calmo?FIM:Math.min(FIM,r-ini);if(!aberto&&!calmo&&t>P0){ini=r-P0;t=P0}draw(t,calmo?1:r);const k=aberto||calmo?0:p(t,1.2,1.6);V(E.dica,k);S(E.dica,540,1374,1+.03*sin(r*4));$('rever').hidden=t<P0+17;palco.style.cursor=k?'pointer':''}requestAnimationFrame(loop)};
+window.quadro=(a,r=a)=>{trava=true;V(E.dica,0);draw(Math.min(FIM,a),r)};
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
