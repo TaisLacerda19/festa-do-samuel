@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Festa do Samuel 🦕</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#CFC3EA">
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Festa do Samuel 🦕"><meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir."><meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/bercinho/"><meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/bercinho/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦕%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="../base.css"><style>:root{--fundo:#CFC3EA;--lado:#BFB1E0;--foco:#4A3A7C}
+#janela{background:#CFC3EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23fff' fill-opacity='.42'%3E%3Cpath d='M22 13l2.6 6.4 6.4 2.6-6.4 2.6L22 31l-2.6-6.4L13 22l6.4-2.6z'/%3E%3Ccircle cx='70' cy='68' r='3'/%3E%3Ccircle cx='66' cy='22' r='1.7'/%3E%3Ccircle cx='22' cy='72' r='1.7'/%3E%3C/g%3E%3C/svg%3E")}
+#soneca>i{transform-origin:45% 95%;animation:respira 2.2s cubic-bezier(.45,0,.55,1) infinite alternate}
+#puxa>i{transform-origin:50% 0;animation:cutuca 3s cubic-bezier(.45,0,.55,1) infinite}.puxando #puxa>i{animation:none}
+.z{opacity:0;animation:zz 3s cubic-bezier(.23,1,.32,1) infinite}.z:nth-of-type(2){animation-delay:1s}.z:nth-of-type(3){animation-delay:2s}
+@keyframes respira{to{transform:scale(1.012,1.035)}}@keyframes cutuca{0%,58%,100%{transform:none}68%{transform:translateY(26px)}80%{transform:translateY(-4px)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,24px)}30%{opacity:1}100%{opacity:0;transform:translate(44px,-90px)}}
+@media(prefers-reduced-motion:reduce){.z{animation:none;opacity:1}}
+</style></head><body><main id="janela"><div id="palco"></div></main>
+<button id="rever" hidden aria-label="Ver de novo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.6 14.5A8 8 0 1 0 6 6.8L4 10"/></svg></button>
+<script type="module">
+import P from './pecas.js';import{peca,vai,para,pronto,espera,arrasta,confete,rever,musica,pinta,E,H,ZAP,MAPA,calmo}from'../base.js';
+const Q=Object.fromEntries(P.map(p=>[p.n,p])),COR=['#FFBFA6','#FFE08F','#A5DDBF','#A9D3F2','#fff'],palco=document.getElementById('palco'),GI=[540,120];
+/* móbile: cada peça pendurada gira em volta do aro; a profundidade vem do tamanho e da ordem */
+peca(Q.aro_tras);const pend=['m_rex','m_nuv','m_tri','m_est','m_ste'].map((n,i)=>{const e=peca(Q[n],{cls:'pega',org:GI});e.ang=i*Math.PI*.4+.62;return e});
+const puxa=peca(Q.puxa,{cls:'pega',org:[540,-640]}),foto=peca(Q.foto,{cls:'pega',org:[540,-640],v:{y:-1050}});peca(Q.aro);peca(Q.laco);
+E.aro_tras.style.zIndex=1;E.puxa.style.zIndex=15;foto.style.zIndex=15;E.aro.style.zIndex=30;E.laco.style.zIndex=34;
+const dica=peca(Q.t_puxa),abre=['t_conv','t_nome','t_anos'].map(n=>peca(Q[n]));
+const cartao=peca(Q.cartao,{v:{y:1500}}),info=['i_tit','i_data','i_local'].map(n=>peca(Q[n],{v:{o:0,y:40,s:.96}}));
+const chao=peca(Q.chao),son=peca(Q.soneca,{cls:'pega',org:[530,1820]});
+const zs=peca({n:'zs',x:760,y:1400,w:260,h:240,a:'b',svg:'<svg viewBox="0 0 260 240" fill="#4A3A7C" font-family="Verdana,sans-serif" font-weight="700"><text class="z" x="10" y="220" font-size="44">z</text><text class="z" x="44" y="190" font-size="60">z</text><text class="z" x="90" y="160" font-size="78">z</text></svg>'});
+const bt=[peca(Q.b_confirmar,{tag:'a',href:ZAP,v:{o:0,y:40,s:.96}}),peca(Q.b_mapa,{tag:'a',href:MAPA,v:{o:0,y:40,s:.96}})];
+for(const e of[cartao,...info,chao,son,zs,...bt])e.style.zIndex=40;
+let giro=0,vel=0,cruz=0,ult=0;
+const poe=()=>{for(const e of pend){const a=e.ang+giro,s=Math.sin(a);e.style.translate=`${Math.cos(a)*350}px ${s*30}px`;e.style.scale=.86+s*.14;e.style.zIndex=s<0?10+Math.round(s*8):20+Math.round(s*8)}};
+const roda=n=>{const d=Math.min(.05,(n-ult)/1000);ult=n;vel+=(cruz-vel)*d*.9;giro+=vel*d;poe();if(cruz||Math.abs(vel)>.002)requestAnimationFrame(roda)};
+const gira=(v,c)=>{if(calmo)return;const parado=!cruz&&Math.abs(vel)<.003;vel=v;cruz=c;if(parado){ult=performance.now();requestAnimationFrame(roda)}};
+poe();
+const balanca=(e,r=15)=>vai(e,{r},{dur:.2,b:0}).then(()=>vai(e,{r:0},{dur:.85,b:.62}));
+/* puxar a cordinha: resiste cada vez mais, e basta um puxãozinho */
+let fase=0;const gesto={inicio(){if(!fase){para(puxa);palco.classList.add('puxando')}},move(dx,dy){if(fase)return;puxa.v={...puxa.v,y:dy>0?230*(1-Math.exp(-dy/230)):dy*.12,r:Math.max(-7,Math.min(7,-dx*.02))};pinta(puxa)},
+ fim(dx,dy,vx,vy,t){if(fase||t)return;if(dy>60||vy>.5)toca();else{palco.classList.remove('puxando');vai(puxa,{y:0,r:0},{dur:.5,b:.35})}},toque(){if(!fase)vai(puxa,{y:120},{dur:.22,b:0}).then(toca)}};
+arrasta(puxa,gesto);puxa.tabIndex=0;puxa.setAttribute('role','button');puxa.setAttribute('aria-label','Puxe a estrelinha');dica.classList.remove('solto');dica.style.cursor='pointer';arrasta(dica,{toque:()=>gesto.toque()});
+async function toca(){if(fase)return;fase=1;musica();palco.classList.add('puxando');gira(3.4,.3);pend.forEach((e,i)=>setTimeout(()=>balanca(e,i%2?12:-12),i*50));
+ vai(dica,{o:0,y:20},{dur:.2,b:0});confete(540,640,COR,24,'t');vai(puxa,{y:-1250,r:0},{dur:.6,b:0});abre.forEach((e,i)=>vai(e,{o:0,y:-24},{dur:.2,b:0,atraso:.25+i*.04}));zs.hidden=true;
+ vai(foto,{y:0},{dur:.95,b:.3,atraso:.4});vai(cartao,{y:0},{dur:.75,b:.12,atraso:.5});vai(chao,{y:260},{dur:.6,b:.1,atraso:.4});vai(son,{x:290,y:22,s:.5},{dur:.75,b:.15,atraso:.45});
+ [...info,...bt].forEach((e,i)=>vai(e,{o:1,y:0,s:1},{dur:.5,b:.15,atraso:.95+i*.07}));await espera(calmo?.8:1.9);fase=2;rever()}
+/* tudo é brinquedo: tocar faz balançar */
+for(const e of[...pend,foto])arrasta(e,{toque(v){const b=e.getBoundingClientRect();balanca(e,(v.clientX??0)>b.x+b.width/2?14:-14);if(!calmo&&fase!=1)vel=Math.min(2.2,vel+.7)}});
+let cocega=0;arrasta(son,{async toque(){if(cocega)return;cocega=1;const s=son.v.s;await vai(son,{s:s*1.07,r:-3},{dur:.18,b:0});await vai(son,{s,r:0},{dur:.6,b:.5});cocega=0}});
+window.__m={toca,fase:()=>fase};pronto(['aro_tras','m_rex','m_tri','m_ste','puxa','aro','t_puxa','t_conv','t_nome','t_anos','chao','soneca']).then(()=>{if(!fase)gira(.16,.16)});
+</script></body></html>
