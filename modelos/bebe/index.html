@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Festa do Samuel</title>
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Festa do Samuel 🦕">
+<meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/bebe/">
+<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/bebe/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="arte/bebe-selo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Borel&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+#cena{position:fixed;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+text{text-anchor:middle}
+[hidden]{display:none!important}#dica{outline:none}#dica:focus-visible rect{stroke:#4d5f38;stroke-width:8}
+a{cursor:pointer;outline:none}a:focus-visible rect{stroke:currentColor;stroke-width:9}
+.ui{position:fixed;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.ui button{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.88);color:#22303a;font:700 15px Nunito,sans-serif;cursor:pointer}
+.ui button[aria-pressed=true]{background:#22303a;color:#fff}
+.ui button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#som,#rever{padding:10px;width:44px}#rever{margin-left:auto}
+.ui svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#som[aria-pressed=true]{background:rgba(255,255,255,.88);color:#22303a}
+#som[aria-pressed=false] .onda{display:none}
+/* "Dinossauros", do Mundo Bita, no tocador oficial do Spotify */
+#tv{position:fixed;left:12px;right:12px;bottom:12px;height:0;transition:opacity .5s}
+#tv.fora{opacity:0;pointer-events:none}
+/* tocador inteiro, reduzido no cantinho; cresce só quando é preciso tocar no play */
+#tela{position:absolute;left:0;bottom:0;width:290px;height:80px;transform:scale(.54);transform-origin:left bottom;transition:transform .4s}
+#tela.grande{transform:none}#tela iframe{display:block;width:290px;height:80px;border:0;border-radius:12px}
+#aviso{position:fixed;left:12px;bottom:102px;white-space:nowrap;background:#cf5b42;color:#fff;font:700 15px Quicksand,sans-serif;padding:9px 16px;border-radius:20px;text-decoration:none}
+#tv .ui{position:absolute;left:auto;right:0;bottom:0}#tv #rever{margin:0}
+@media(prefers-reduced-motion:reduce){#tv,#tela{transition:none}}
+</style>
+</head>
+<body>
+<svg id="cena" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet"></svg>
+<div id="tv" class="fora"><div id="tela"><div id="sp"></div></div><div class="ui" id="ui"></div></div>
+<a id="aviso" hidden href="https://open.spotify.com/track/2c9JSOnIet8d2SIL0BZfhN" target="_blank" rel="noopener">Toque no play para ouvir a música</a>
+<script>
+{
+/* ====== DADOS DO CONVITE ====== */
+const C={nome:'Samuel',data:'2027-02-27',hora:'das 15h às 19h30',local:'Salão de Festas',rua:"Rua Espigão d'Oeste, 103",bairro:'Jd. das Graças',whatsapp:'5511992089141',fone:'(11) 99208-9141'};
+const $=i=>document.getElementById(i),sin=Math.sin,PI=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),sai=x=>1-(1-x)**3,back=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2,mix=(a,b,k)=>a+(b-a)*k;
+const S=(e,v)=>e.setAttribute('transform',v),op=(e,v)=>{e.style.opacity=v;e.style.visibility=v<.01?'hidden':'visible'};
+const D=[-340,-810,680,840],F=[-240,-520,480,600],CX={rex:D,brachio:D,tricera:D,stego:D,ptero:[-370,-170,740,300],f1:F,f2:F,f3:F,morros:[-1900,0,3800,950],vulcao:[-420,-560,840,620],lua:[-440,-440,880,880],sol:[-480,-480,960,960],env0:[-400,-270,800,540],env1:[-400,-270,800,540],aba:[-400,-270,800,360],selo:[-100,-100,200,200],nuvem:[-200,-120,400,230]};
+const FIM=25,F0=7.8,q=(i,k=.618)=>(i*k)%1,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const dt=new Date(C.data+'T12:00'),sem=dt.toLocaleDateString('pt-BR',{weekday:'long'}),dia=sem[0].toUpperCase()+sem.slice(1)+', '+dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+
+// peças: a arte · x,y · s escala · f espelha · r gira · de entrada · t0 início · m movimento · l lado preso à borda (-1,1)
+const MODELOS={
+bebe:{rot:'Bebê',fundo:['#d6eaf8','#eaf3f6 55%','#fdf1dc'],corFora:'#d6eaf8',
+ nome:{f:'Borel',w:400,z:228,y:1238,cor:['#3f72a6'],junto:1},
+ txt:'#3a4870',alt:'#cf5b42',tf:'Quicksand',tw:700,corpo:'Quicksand',b1:['#cf5b42','#fff'],b2:['#3f72a6','#fff'],
+ atras:()=>rep(40,i=>{const x=-1100+q(i)*3280,y=-150+q(i,.377)*1500;return i%3?`<circle cx="${x}" cy="${y}" r="${i%2?7:5}" fill="#fff" opacity=".85"/>`:`<path transform="translate(${x} ${y}) rotate(${(i*47)%50-25}) scale(.42)" d="M0 30C-46-2-34-40-10-34C-3-32 0-24 0-20C0-24 3-32 10-34C34-40 46-2 0 30Z" fill="#fff" opacity=".85"/>`})+[[80,500,.45],[1010,540,.42],[-420,420,.8],[1480,300,.8],[-760,760,.7],[1780,700,.7]].map(([x,y,k])=>`<g class="nu" data-x="${x}" data-y="${y}" data-s="${k}">${img('bebe','nuvem')}</g>`).join(''),
+ foto:`<g id="gira">@sol@</g><g transform="translate(-262 330) rotate(-42)">#f1#</g><g transform="translate(262 330) rotate(42) scale(-1 1)">#f1#</g><g transform="translate(-285 340) rotate(-74) scale(.7)">#f3#</g><g transform="translate(285 340) rotate(74) scale(.7)">#f3#</g><path d="M-282 372V-70A282 282 0 0 1 282-70V372Z" fill="#fff"/><path d="M-266 356V-70A266 266 0 0 1 266-70V356Z" fill="none" stroke="#f08f78" stroke-width="5" stroke-dasharray="14 11" stroke-linecap="round"/><clipPath id="cf"><path d="M-250 340V-70A250 250 0 0 1 250-70V340Z"/></clipPath><image href="foto-alta.jpg" x="-265" y="-325" width="530" height="668" preserveAspectRatio="xMidYMid slice" clip-path="url(#cf)"/>`,fy:[672,305],fs:[.94,.6],
+ pecas:[
+ {a:'morros',x:540,y:1370,s:1,de:[0,500],t0:0},
+ {a:'brachio',x:160,y:1690,s:.46,de:[-700,0],t0:1,m:'d'},{a:'stego',x:925,y:1640,s:.5,de:[700,0],t0:1.4,m:'d'},
+ {a:'rex',x:385,y:1755,s:.55,de:[-900,0],t0:1.8,m:'d',b:2},{a:'tricera',x:705,y:1765,s:.53,de:[900,0],t0:2.1,m:'d'},
+ {a:'stego',x:-560,y:1680,s:.6,f:1,de:[-500,0],t0:1.2,m:'d'},{a:'brachio',x:1580,y:1670,s:.62,f:1,de:[500,0],t0:1.5,m:'d'},
+ {a:'ptero',x:152,y:975,s:.26,de:[-500,-300],t0:7.8,m:'v'},{a:'ptero',x:1540,y:560,s:.5,de:[600,-300],t0:2,m:'v'},
+ {a:'f1',x:-10,y:1990,s:.7,r:14,de:[-300,300],t0:.3,m:'f',l:-1},{a:'f3',x:150,y:2030,s:.62,r:26,de:[-200,400],t0:.5,m:'f',l:-1},{a:'f1',x:1090,y:1990,s:.7,r:-14,de:[300,300],t0:.3,m:'f',l:1},{a:'f3',x:930,y:2030,s:.62,r:-26,de:[200,400],t0:.5,m:'f',l:1},
+ {a:'f2',x:-60,y:30,s:.72,r:122,de:[-300,-200],t0:.45,m:'f',l:-1},{a:'f1',x:70,y:-60,s:.86,r:158,de:[-200,-400],t0:.3,m:'f',l:-1},{a:'f3',x:-40,y:-40,s:.72,r:138,de:[-300,-300],t0:.6,m:'f',l:-1},
+ {a:'f2',x:1140,y:30,s:.72,r:-122,de:[300,-200],t0:.45,m:'f',l:1},{a:'f1',x:1010,y:-60,s:.86,r:-158,de:[200,-400],t0:.3,m:'f',l:1},{a:'f3',x:1120,y:-40,s:.72,r:-138,de:[300,-300],t0:.6,m:'f',l:1}]}
+};
+
+let M,id,pec,letras,det,pos=[],meia=540,t=0,ini=null,trava=false,video=false;
+const img=(m,a)=>{const[x,y,w,h]=CX[a];return`<image href="arte/${m}-${a}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`};
+const st=(f,w,c)=>`style="font-family:'${f}',sans-serif;font-weight:${w};fill:${c}"`;
+function monta(m){
+ id=m;M=MODELOS[m];document.body.style.background=M.corFora;const n=M.nome,meio=M.pecas.findIndex(o=>o.a!='vulcao'&&o.a!='morros');
+ const P=o=>`<g class="pc">${img(m,o.a)}</g>`,som=o=>o.m=='d'?`<g class="pc"><ellipse class="sb" cy="0" rx="190" ry="20" fill="#2f6b4d" opacity=".22"/>${img(m,o.a)}</g>`:P(o);
+ const L=(cls,y,z,s,txt)=>`<g class="det"><text x="540" y="${y}" font-size="${z}" ${s}>${txt}</text></g>`;
+ const T=M.txt,A=M.alt,cp=M.corpo;
+ const nomeSvg=z=>(n.sombra?`<text y="${z*.045}" font-size="${z}" ${st(n.f,n.w,n.sombra)} ${n.borda?`stroke="${n.borda}" stroke-width="22" stroke-linejoin="round"`:''}>@</text>`:'')+`<text font-size="${z}" ${st(n.f,n.w,n.cor[0])}>@</text>`;
+ $('cena').innerHTML=`<defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1">${M.fundo.map((c,i)=>{const[k,o]=c.split(' ');return`<stop offset="${o||(i?'100%':'0%')}" stop-color="${k}"/>`}).join('')}</linearGradient></defs>
+ <rect x="-3000" y="-400" width="7000" height="2100" fill="url(#fd)"/><rect x="-3000" y="-1400" width="7000" height="1001" fill="${M.corFora}"/><rect x="-3000" y="1699" width="7000" height="1000" fill="${M.fundo[2]}"/>
+ <g id="atras">${M.atras()}</g><g>${M.pecas.slice(0,meio).map(P).join('')}</g>
+ <g id="conf"></g>${abre1(m)}<g id="foto">${M.foto.replace(/@(\w+)@/g,(_,a)=>img(m,a)).replace(/#(f\d)#/g,(_,a)=>img(m,a))}</g>
+ <g>${M.pecas.slice(meio).map(som).join('')}</g>
+ <g id="kick"></g><g id="nome">${n.junto?`<g class="lt">${nomeSvg(n.z).replace(/@/g,C.nome)}</g>`:[...C.nome].map(c=>`<g class="lt">${nomeSvg(n.z).replace(/@/g,c)}</g>`).join('')}</g>
+ <g id="dets">${L('',m=='bebe'?716:705,m=='azul'?122:m=='bebe'?104:98,st(n.f,n.w,m=='azul'?'#fff':A)+(m=='azul'?' stroke="#17325c" stroke-width="18" stroke-linejoin="round" paint-order="stroke"':''),'Festa do '+C.nome)}
+ ${L('',812,72,st(m=='azul'?'Nunito':M.tf,m=='azul'?800:M.tw,m=='azul'?A:T),dia)}${L('',890,60,st(cp,700,T),C.hora)}
+ <g class="det"><path d="M400 932h280" stroke="${A}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 25"/></g>
+ ${L('',1006,54,st(cp,m=='azul'?800:700,T),C.local)}<g class="det"><text x="540" y="1066" font-size="48" ${st(cp,700,T)}>${C.rua}</text><text x="540" y="1120" font-size="48" ${st(cp,700,T)}>${C.bairro}</text></g>
+ <g class="det">${video?`<text x="540" y="1200" font-size="48" ${st(cp,m=='azul'?800:700,T)}>Confirme sua presença</text><text x="540" y="1272" font-size="66" ${st(cp,m=='azul'?800:700,A)}>${C.fone}</text>`:`<a id="bSim" target="_blank" rel="noopener"><rect x="112" y="1158" width="490" height="124" rx="62" fill="${M.b1[0]}"/><text x="357" y="1236" font-size="44" ${st(cp,700,M.b1[1])}>Confirmar presença</text></a><a id="bMapa" target="_blank" rel="noopener"><rect x="624" y="1158" width="344" height="124" rx="62" fill="${M.b2[0]}"/><text x="796" y="1236" font-size="44" ${st(cp,700,M.b2[1])}>Ver no mapa</text></a>`}</g></g>`;
+ if(m!='azul')$('kick').innerHTML=`<text x="540" y="158" font-size="62" ${st(M.tf,M.tw,T)}>Vem aí o primeiro</text><text x="540" y="226" font-size="62" ${st(M.tf,M.tw,T)}>aninho do</text>`;
+ if(!video){$('bSim').setAttribute('href',`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`Oi! Confirmo presença no aniversário do ${C.nome}!`));$('bMapa').setAttribute('href','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${C.rua}, ${C.bairro.replace('Jd.','Jardim')}`))}
+ $('conf').innerHTML=rep(54,i=>i%3?`<rect x="-9" y="-15" width="18" height="30" rx="4" fill="${['#f58f78','#a6d0f0','#a4dbbb','#ffdd8a','#fff'][i%5]}"/>`:`<circle r="11" fill="${['#ffdd8a','#a4dbbb','#ffb79c'][i/3%3|0]}"/>`);
+ pec=[...document.querySelectorAll('.pc')];letras=[...document.querySelectorAll('.lt')];det=[...document.querySelectorAll('.det')];medir();tela();
+}
+// abertura: envelope lacrado e carta-convite
+const pata=(x,y,s,r,f)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${f}"><ellipse cy="18" rx="37" ry="30"/><circle cx="-41" cy="-20" r="15"/><circle cy="-36" r="16"/><circle cx="41" cy="-20" r="15"/></g>`;
+function abre1(m){const n=M.nome,az=m=='azul',sv=m=='bebe',esc=m=='lua'?'#12384a':M.txt,ac=m=='lua'?'#c4452f':M.alt,cp=M.corpo;
+ const tit=(y,z,x)=>(n.sombra?`<text x="540" y="${y+z*.045}" font-size="${z}" ${st(n.f,n.w,n.sombra)} ${n.borda?`stroke="${n.borda}" stroke-width="20" stroke-linejoin="round"`:''}>${x}</text>`:'')+`<text x="540" y="${y}" font-size="${z}" ${st(n.f,n.w,n.cor[0])}>${x}</text>`;
+ const l=(y,z,x)=>`<text y="${y}" font-size="${z}" ${st(cp,700,esc)}>${x}</text>`;
+ return`<g id="env"><g id="e0">${img(m,'env0')}</g><g id="abaA">${img(m,'aba')}</g><g id="carta"><rect x="-334" y="-312" width="680" height="640" rx="26" fill="#0a1c33" opacity=".16"/><rect x="-340" y="-320" width="680" height="640" rx="26" fill="#fffdf7"/><rect x="-316" y="-296" width="632" height="592" rx="16" fill="none" stroke="${ac}" stroke-width="4" stroke-dasharray="14 11" stroke-linecap="round"/>${pata(-60,-232,.55,-14,ac)}${pata(0,-240,.7,0,ac)}${pata(60,-232,.55,14,ac)}${l(-106,56,'Você foi convidado')}${l(-38,56,'para a festa mais')}<text y="104" font-size="116" ${st(n.f,n.w,ac)}>esperada!</text>${[-2,-1,0,1,2].map(i=>pata(i*84,218+(i%2?16:-6),.42,90,m=='lua'?'#4fb295':'#7fb2db')).join('')}</g><g id="e1">${img(m,'env1')}</g><g id="abaF">${img(m,'aba')}</g><g id="selo">${img(m,'selo')}</g></g>
+ <g id="cheg"><text x="540" y="318" font-size="66" ${st(M.tf=='Modak'?'Nunito':M.tf,M.tf=='Modak'?800:M.tw,M.txt)}>Chegou um</text>${tit(sv?465:470,sv?150:166,'Convite')}${tit(sv?610:622,sv?150:166,'especial')}</g>
+ ${video?'':`<g id="dica" role="button" tabindex="0" aria-label="Abrir o convite"><rect x="270" y="1318" width="540" height="122" rx="61" fill="${M.b1[0]}"/><text x="540" y="1396" font-size="50" ${st(cp,700,M.b1[1])}>Toque para abrir</text></g>`}<g id="rugi">${tit(sv?1128:1145,sv?86:az?84:88,'Prepare o seu abraço')}<text x="540" y="${sv?1240:1226}" font-size="55" ${st(cp,az?800:700,M.txt)}>e venha comemorar com a gente!</text></g>`}
+const medir=()=>{const w=letras.map(e=>e.lastChild.getComputedTextLength()+(M.nome.borda?16:2));let x=540-w.reduce((a,b)=>a+b,0)/2;pos=w.map(v=>(x+=v)-v/2)};
+let topo=0;const tela=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);meia=innerWidth/2/k;topo=960-innerHeight/2/k};addEventListener('resize',tela);
+
+function draw(t,r){
+ const T=t;
+ // abertura
+ {const c=back(p(T,.5,1.3)),ab=io(p(T,2.9,3.3)),ab2=io(p(T,3.3,3.7)),so=sai(p(T,3.6,4.7)),de=io(p(T,3.9,4.8)),fi=io(p(T,7.7,8.3)),fecha=T<2.9?sin(r*13)*Math.max(0,sin(r*2.1)-.55)*3:0;
+ S($('env'),`translate(540 ${1000-1000*(1-c)}) rotate(${fecha})`);op($('env'),T>.5&&T<8.4?1:0);
+ for(const i of['e0','e1'])S($(i),`translate(0 ${de*900})`),op($(i),1-p(T,4.4,4.8));
+ S($('abaF'),`translate(0 -250) scale(1 ${Math.max(.01,1-ab)}) translate(0 250)`);op($('abaF'),ab<1?1:0);S($('abaA'),`translate(0 ${-250+de*900}) scale(1 ${-Math.max(.01,ab2)}) translate(0 250)`);op($('abaA'),ab2>0?1-p(T,4.4,4.8):0);
+ S($('selo'),`translate(0 ${30+p(T,2.6,3.2)*260}) scale(${1+.05*sin(r*5)}) rotate(${p(T,2.6,3.2)*70})`);op($('selo'),1-p(T,2.8,3.2));
+ S($('carta'),`translate(0 ${mix(18,-315,so)-fi*1300}) scale(${mix(.7,1.26,so)}) rotate(${sin(r*1.2)*.8+fi*-9})`);op($('carta'),T>2.9?1:0);
+ const h=sai(p(T,.9,1.6));S($('cheg'),`translate(0 ${-60*(1-h)-p(T,3.2,3.6)*60})`);op($('cheg'),h*(1-p(T,3.2,3.6)));}
+ t=T-F0;const v=io(p(t,9.4,10.5)); // t passa a contar a partir da entrada da foto
+ {const h=sai(p(t,6.1,6.7));S($('rugi'),`translate(0 ${40*(1-h)})`);op($('rugi'),h*(1-p(t,9.1,9.5)))}
+ M.pecas.forEach((o,i)=>{const e=pec[i],tt=o.m=='d'?o.t0+2.9:o.t0>7?o.t0+10.4:o.t0,k=sai(p(T,tt,tt+(o.m=='d'?1.7:1.2))),and=o.m=='d'&&k<.995,g=o.f?-1:1;
+  let x=o.x+o.de[0]*(1-k)*Math.max(1,meia/540)+(o.l||0)*(meia-540),y=o.y+o.de[1]*(1-k)+(o.l&&o.y<400?topo:0)+(o.l&&o.y>1700?-topo*.55:0),rot=o.r||0,sx=o.s*g,sy=o.s;
+  if(o.a=='vulcao')y+=62*v;if(o.m=='d'){y+=62*v;sx*=1-.1*v;sy*=1-.1*v;const w=r*(and?12:2.6)+i*1.7;rot+=sin(w)*(and?3.5:1.1);y-=and?Math.abs(sin(w))*22:o.b?Math.abs(sin(r*3.7))*(t>6&&t<9.4?38:16):0;sy*=1+.014*sin(r*2.6+i)}
+  if(o.m=='f')rot+=sin(r*1.15+i*1.3)*2.6;
+  if(o.m=='v'){x+=sin(r*.6+i)*36;y+=sin(r*1.2+i)*26;sy*=1-.24*(.5+.5*sin(r*7+i));rot+=sin(r*.6+i)*5}
+  S(e,`translate(${x} ${y}) rotate(${rot}) scale(${sx} ${sy})`)});
+ const f=back(p(t,.5,1.5));S($('foto'),`translate(540 ${mix(M.fy[0],M.fy[1],v)+sin(r*1.1)*6}) scale(${Math.max(.01,f)*mix(M.fs[0],M.fs[1],v)}) rotate(${sin(r*.9)*(id=='azul'?1.6:.5)+(1-f)*-14})`);op($('foto'),p(t,.5,.7));
+ if($('gira'))S($('gira'),`rotate(${r*4})`);if($('raios'))S($('raios'),`translate(540 ${mix(650,330,v)}) rotate(${r*3})`);if($('varal'))S($('varal'),`translate(0 ${-420*(1-back(p(T,.3,1.3)))+Math.max(topo,-150)-70})`);
+ document.querySelectorAll('.nu').forEach((e,i)=>S(e,`translate(${+e.dataset.x+sin(r*.25+i)*40} ${e.dataset.y}) scale(${e.dataset.s})`));
+ document.querySelectorAll('.es').forEach((e,i)=>e.style.opacity=.45+.55*sin(r*1.6+i*2.1)**2);
+ if($('cad')){const u=(r%6)/1.1;S($('cad'),`translate(${-250+u*1500} ${60+u*520})`);op($('cad'),u<1?sin(u*PI):0)}
+ op($('kick'),p(t,1.6,2.1)*(1-p(t,5.6,6)));S($('kick'),`translate(0 ${24*(1-sai(p(t,1.6,2.2)))})`);
+ letras.forEach((e,i)=>{const k=back(p(t,2.3+i*.12,2.9+i*.12)),fo=p(t,5.6+i*.05,6+i*.05);S(e,`translate(${pos[i]||540} ${M.nome.y+(1-k)*90-fo*40+(letras.length>1?sin(r*2.6+i*.8)*7:0)}) scale(${Math.max(.01,k)})`);op(e,t>2.3+i*.12?Math.min(1-fo,p(t,2.3+i*.12,2.5+i*.12)):0)});
+ det.forEach((e,i)=>{const a=10.3+i*.22,k=p(t,a,a+.6);S(e,`translate(0 ${46*(1-sai(k))})`);op(e,k)});
+ [...$('conf').children].forEach((e,i)=>{const u=(t-2.5)*(.2+q(i,.377)*.13)-q(i)*.4;S(e,`translate(${540-meia+q(i,.7548)*2*meia+sin(r*2+i)*40} ${topo-60+u*(2100-topo*2)}) rotate(${i*50+r*120}) scale(${sin(r*3+i)} 1)`);op(e,u>0&&u<1?1:0)});
+}
+
+// música: "Dinossauros", do Mundo Bita, no tocador oficial do Spotify
+const FAIXA='spotify:track:2c9JSOnIet8d2SIL0BZfhN';let sp=null,pronto=false,quer=false,toca=false,falhou=false,entrou=false;
+// a prévia (quem não tem conta) já abre no segundo 5, na entrada do refrão; o Spotify só aceita segundos inteiros.
+// na música completa (quem tem conta) o refrão fica em 24,8 s
+const INICIO=5,REFRAO=24.8;
+// a prévia acaba no meio de uma frase: paramos antes, na pausa do fim do refrão, e a natureza some aos poucos
+const PAUSA=25380,mata=new Audio('fim.mp3');mata.preload='auto';let acabou=false,relogio=0;
+const encerra=()=>{if(acabou||!toca||!aberto)return;acabou=true;sp.pause();mata.muted=false;mata.currentTime=0;mata.play().catch(()=>{})};
+const falha=()=>{if(pronto)return;falhou=true;if(aberto){$('aviso').textContent='Ouvir a música no Spotify';$('aviso').style.pointerEvents='';$('aviso').hidden=false}};
+const som=()=>{quer=true;$('tv').classList.remove('fora');if(falhou)return falha();if(pronto)sp.play();setTimeout(()=>{if(!toca&&!falhou&&aberto){$('aviso').style.pointerEvents='none';$('aviso').hidden=false;$('tela').classList.add('grande')}},3000)};
+window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:FAIXA,width:290,height:80,startAt:INICIO},c=>{sp=c;
+ c.addListener('ready',()=>{pronto=true;if(quer)c.play()});
+ c.addListener('playback_update',e=>{if(!entrou&&e.data.duration>0&&!e.data.isPaused){entrou=true;if(e.data.duration>60000)c.seek(REFRAO)}toca=!e.data.isPaused;clearTimeout(relogio);if(toca&&!acabou&&e.data.duration<60000&&e.data.position<PAUSA)relogio=setTimeout(encerra,PAUSA-e.data.position);if(toca){$('aviso').hidden=true;$('tela').classList.remove('grande')}})});
+{const a=document.createElement('script');a.src='https://open.spotify.com/embed/iframe-api/v1';a.async=true;a.onerror=falha;document.head.append(a);setTimeout(falha,15000)}
+
+$('ui').innerHTML=`<button id="rever" aria-label="Ver de novo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>`;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,qual=()=>'bebe';
+const abre=()=>{ini=null;monta(qual())};
+$('rever').onclick=()=>{ini=null;t=0;aberto=false;$('aviso').hidden=true;$('tela').classList.remove('grande');$('tv').classList.add('fora');quer=false;toca=false;clearTimeout(relogio);mata.pause();if(sp){pronto=false;sp.loadUri(FAIXA,false,INICIO)}};
+let chegou=false;const mostra=()=>chegou=true;
+// só começa quando todos os desenhos chegaram (ou depois de 8 s, em internet muito lenta)
+Promise.all([...new Set([...document.querySelectorAll('#cena image')].map(e=>e.getAttribute('href')))].map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})).then(mostra);setTimeout(mostra,8000);
+let aberto=false;const toque=()=>{if(aberto||t<=.9)return;aberto=true;entrou=acabou=false;mata.muted=true;mata.play().then(()=>{if(!acabou){mata.pause();mata.currentTime=0}}).catch(()=>{});som()};$('cena').addEventListener('click',toque);addEventListener('keydown',e=>{if(!aberto&&(e.key=='Enter'||e.key==' ')&&document.activeElement.id=='dica'){e.preventDefault();toque()}});
+const loop=n=>{const r=n/1000;if(!trava){if(ini===null||!chegou)ini=r;t=calmo?FIM:Math.min(FIM,r-ini);if(!aberto&&!calmo&&t>2.4){ini=r-2.4;t=2.4}draw(t,calmo?1:r);const d=$('dica'),k=aberto||calmo?0:p(t,1.4,1.9);op(d,k);d.style.pointerEvents=k?'':'none';S(d,`translate(540 1379) scale(${1+.035*sin(r*4)}) translate(-540 -1379)`);$('rever').hidden=t<20.5;$('cena').style.cursor=k?'pointer':''}requestAnimationFrame(loop)};
+// usados só para exportar
+window.quadro=a=>{trava=true;draw(Math.min(FIM,a),a+1)};window.modoVideo=()=>{video=true;$('ui').style.display='none';monta(id)};
+abre();document.fonts.ready.then(medir);document.fonts.load('40px Borel').then(medir,()=>{});
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
