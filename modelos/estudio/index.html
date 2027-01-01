@@ -79,7 +79,7 @@ const FRENTE=['bra','rex','tri','bb'];for(const n of FRENTE){const d=DINOS[n],c=
  e.innerHTML=`<div class="an" style="left:${x}px;top:${y}px;width:${d.w}px;height:${d.h}px;transform:scale(${k});transform-origin:0 0"><img src="img/${n}_a.webp" alt="" decoding="sync" style="width:${d.w*4}px;height:${d.h*4}px"></div><div class="p">${im(n,x,y,d.W,d.H)}</div><div class="p">${im(n+'_p',x,y,d.W,d.H)}</div>`;[d.an,d.pa,d.pi]=e.children;d.fi=d.an.firstChild}
 novo('ab',tx(330,64,'Um convite')+tx(452,158,'especial','g'));
 novo('fr',tx(330,62,'Você foi convidado')+tx(412,62,'para a festa mais')+tx(540,158,'esperada','g'));
-novo('foto',im('foto',-262,-262,524,524)+im('aro',-350,-350,700,700));
+novo('foto',im('foto',-262,-262,524,524)+'<div class="p">'+im('aro',-350,-350,700,700)+'</div>');const SOL=E.foto.lastChild;
 novo('nome',tx(0,216,[...C.nome].map(l=>`<i>${l}</i>`).join(''),'g'));novo('ano',tx(0,62,'faz 1 aninho'));const LT=[...E.nome.querySelectorAll('i')];
 // tamanhos, para quem for presentear
 const ROUPA='1 ou 2',CALCADO='19 ou 20';
@@ -113,7 +113,7 @@ function draw(T,r){
  {const v=1-io(p(T,P0,P0+.5));V(E.ab,v*io(p(T,.1,.8)));S(E.ab,540,-(1-v)*24,1)}
  [...E.fr.children].forEach((e,i)=>{const a=P0+1.1+i*.42;e.style.opacity=io(p(T,a,a+.7))*(1-io(p(T,P0+6,P0+6.6)));e.style.transform=`translateY(${((1-sai(p(T,a,a+.9)))*30).toFixed(1)}px)`});S(E.fr,540,0,1);
  // foto
- {const u=p(T,P0+6.8,P0+8);S(E.foto,540,mix(600,312,c)+(1-sai(u))*60,mix(.94,1,sai(u))*mix(1.02,.6,c));V(E.foto,io(cl(u*1.6)))}
+ {const u=p(T,P0+6.8,P0+8);S(E.foto,540,mix(600,312,c)+(1-sai(u))*60,mix(.94,1,sai(u))*mix(1.02,.6,c));V(E.foto,io(cl(u*1.6)));SOL.style.transform=`rotate(${(r*4%360).toFixed(2)}deg)`}
  const fim=1-io(p(T,P0+13.3,P0+13.9));S(E.nome,540,1068,1);V(E.nome,T<P0+14?1:0);
  LT.forEach((e,i)=>{const a=P0+8.5+i*.09,u=p(T,a,a+.8);e.style.opacity=io(u)*fim;e.style.transform=`translateY(${((1-sai(u))*46).toFixed(1)}px)`});
  V(E.ano,sobe(E.ano,T,P0+9.7,1222)*fim);
