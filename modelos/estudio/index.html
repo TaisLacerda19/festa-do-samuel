@@ -10,7 +10,7 @@
 <meta property="og:title" content="1 aninho do Samuel 🦕">
 <meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
 <meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/estudio/">
-<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/estudio/capa.jpg">
+<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/estudio/capa-sol.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -79,7 +79,7 @@ const FRENTE=['bra','rex','tri','bb'];for(const n of FRENTE){const d=DINOS[n],c=
  e.innerHTML=`<div class="an" style="left:${x}px;top:${y}px;width:${d.w}px;height:${d.h}px;transform:scale(${k});transform-origin:0 0"><img src="img/${n}_a.webp" alt="" decoding="sync" style="width:${d.w*4}px;height:${d.h*4}px"></div><div class="p">${im(n,x,y,d.W,d.H)}</div><div class="p">${im(n+'_p',x,y,d.W,d.H)}</div>`;[d.an,d.pa,d.pi]=e.children;d.fi=d.an.firstChild}
 novo('ab',tx(330,64,'Um convite')+tx(452,158,'especial','g'));
 novo('fr',tx(330,62,'Você foi convidado')+tx(412,62,'para a festa mais')+tx(540,158,'esperada','g'));
-novo('foto',im('foto',-262,-262,524,524)+'<div class="p">'+im('aro',-350,-350,700,700)+'</div>');const SOL=E.foto.lastChild;
+novo('foto',im('foto',-262,-262,524,524)+'<div class="p">'+im('sol-fino',-350,-350,700,700)+'</div>');const SOL=E.foto.lastChild;
 novo('nome',tx(0,216,[...C.nome].map(l=>`<i>${l}</i>`).join(''),'g'));novo('ano',tx(0,62,'faz 1 aninho'));const LT=[...E.nome.querySelectorAll('i')];
 // tamanhos, para quem for presentear
 const ROUPA='1 ou 2',CALCADO='19 ou 20';
