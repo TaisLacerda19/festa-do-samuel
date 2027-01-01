@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>1 aninho do Samuel</title>
+<meta name="description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="1 aninho do Samuel 🦕">
+<meta property="og:description" content="Você foi convidado para a festa mais esperada! Toque para abrir.">
+<meta property="og:url" content="https://taislacerda19.github.io/festa-do-samuel/modelos/estudio/">
+<meta property="og:image" content="https://taislacerda19.github.io/festa-do-samuel/modelos/estudio/capa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/foto.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F9F5">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Fraunces:opsz,wght,SOFT@9..144,500,100&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--terra:#33473F;--coral:#A9583C;--agua:#36584C}
+*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#F7F9F5}
+[hidden]{display:none!important}
+#janela{position:fixed;inset:0;overflow:hidden}.ceu{position:fixed;inset:0}#ceu1{background:linear-gradient(#FBFCF9,#F1F5F0)}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#nicho{position:absolute;left:70px;top:52px;width:940px;height:1428px;border-radius:470px 470px 0 0;background:linear-gradient(#DFEAE1,#EDF3ED 72%,#F4F8F3);box-shadow:inset 0 26px 60px rgba(54,88,76,.13),inset 24px 0 50px rgba(54,88,76,.05)}
+#piso{position:absolute;left:-3000px;top:1480px;width:7080px;height:3000px;background:linear-gradient(#E3EBE3,#F3F7F2 260px,#F7F9F5 700px)}
+.an{position:absolute;overflow:hidden;contain:strict}.an img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.fio{position:absolute;left:-60px;top:0;width:120px;height:3px;border-radius:2px;background:#C9B98F}
+.p{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.p>img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.t{position:absolute;left:-540px;width:1080px;text-align:center;white-space:nowrap;line-height:1;color:var(--terra);font-family:Figtree,sans-serif;font-weight:500;margin:0}
+.g{font-family:Fraunces,Georgia,serif;font-weight:500;font-variation-settings:'SOFT' 100;letter-spacing:-.015em}.m{font-weight:600}.g i{display:inline-block;font-style:normal;will-change:transform}
+.tam{display:flex;justify-content:center;gap:70px;font-size:48px;top:10px}.tam b{font-weight:600;margin-left:.3em}
+.b{position:absolute;display:flex;align-items:center;justify-content:center;height:120px;border:0;border-radius:60px;font:600 44px/1 Figtree,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;touch-action:manipulation;cursor:pointer;transition:scale .13s cubic-bezier(.23,1,.32,1);padding:0}
+.b:active{scale:.97}.b:focus-visible{outline:8px solid var(--terra);outline-offset:6px}
+.conf{position:absolute;left:0;top:0;width:22px;height:22px;will-change:transform}
+.ui{position:fixed;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.ui button{height:44px;width:44px;padding:10px;border:0;border-radius:22px;background:#fff;color:#36584C;cursor:pointer;touch-action:manipulation}
+.ui button:focus-visible{outline:3px solid #36584C;outline-offset:2px}
+.ui svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* "Dinossauros", do Mundo Bita, no tocador oficial do Spotify */
+#tv{position:fixed;left:12px;right:12px;bottom:12px;height:0;transition:opacity .5s}
+#tv.fora{opacity:0;pointer-events:none}
+/* tocador inteiro, reduzido no cantinho; cresce só quando é preciso tocar no play */
+#tela{position:absolute;left:0;bottom:0;width:290px;height:80px;transform:scale(.54);transform-origin:left bottom;transition:transform .4s}
+#tela.grande{transform:none}#tela iframe{display:block;width:290px;height:80px;border:0;border-radius:12px}
+#aviso{position:fixed;left:12px;bottom:102px;white-space:nowrap;background:#36584C;color:#fff;font:700 15px Figtree,sans-serif;padding:9px 16px;border-radius:20px;text-decoration:none}
+#tv .ui{position:absolute;left:auto;right:0;bottom:0}#tv #rever{margin:0}
+@media(prefers-reduced-motion:reduce){#tv,#tela,.b{transition:none}}
+</style>
+</head>
+<body>
+<div class="ceu" id="ceu1"></div>
+<main id="janela"><div id="palco"></div></main>
+<div id="tv" class="fora"><div id="tela"><div id="sp"></div></div><div class="ui" id="ui"></div></div>
+<a id="aviso" hidden href="https://open.spotify.com/track/2c9JSOnIet8d2SIL0BZfhN" target="_blank" rel="noopener">Toque no play para ouvir a música</a>
+<script type="module">
+import DINOS from './dinos.js';
+/* ====== DADOS DO CONVITE ====== */
+const C={nome:'Samuel',data:'2027-02-27',hora:'das 15h às 19h30',local:'Salão de Festas',rua:"Rua Espigão d'Oeste, 103",bairro:'Jd. das Graças',whatsapp:'5511992089141'};
+const $=i=>document.getElementById(i),sin=Math.sin,cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*x*(x*(x*6-15)+10),sai=x=>1-(1-x)**3,back=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,k)=>a+(b-a)*k;
+const dt=new Date(C.data+'T12:00'),sem=dt.toLocaleDateString('pt-BR',{weekday:'long'}),dia=sem[0].toUpperCase()+sem.slice(1)+', '+dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+const palco=$('palco'),E={};
+const novo=(id,html='',pai=palco)=>{const e=document.createElement('div');e.className='p';e.innerHTML=html;pai.append(e);return E[id]=e};
+const im=(n,x,y,w,h)=>`<img src="img/${n}.webp" alt="" decoding="sync" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
+const tx=(y,z,txt,cls='',cor='')=>`<p class="t ${cls}" style="top:${y-z*.5}px;font-size:${z}px;${cor?'color:'+cor:''}">${txt}</p>`;
+const S=(e,x,y,s=1,r=0,sy=s)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)},${sy.toFixed(4)})`};
+const V=(e,v)=>{v=v<.01?0:v>.99?1:v;if(e.v!==v){e.v=v;e.style.opacity=v;e.style.visibility=v?'visible':'hidden'}};
+
+// cenário de estúdio: parede, nicho em arco e piso
+palco.innerHTML='<div id="nicho"></div><div id="piso"></div>';
+novo('av0',im('arv',-190,-494,380,540));novo('av1',im('arv',-190,-494,380,540));
+// cada dino 3D: parado, piscando e 16 quadros de caminhada; a origem fica no chão, entre os pés
+const FRENTE=['bra','rex','tri','bb'];for(const n of FRENTE){const d=DINOS[n],c=s=>[(d.x-d.W/2/d.si)*s,(-.99*d.y-d.H/2/d.si)*s],e=novo(n),[x,y]=c(d.si),[ax,ay]=c(d.sa),k=d.si/d.sa;
+ e.innerHTML=`<div class="an" style="left:${x}px;top:${y}px;width:${d.w}px;height:${d.h}px;transform:scale(${k});transform-origin:0 0"><img src="img/${n}_a.webp" alt="" decoding="sync" style="width:${d.w*4}px;height:${d.h*4}px"></div><div class="p">${im(n,x,y,d.W,d.H)}</div><div class="p">${im(n+'_p',x,y,d.W,d.H)}</div>`;[d.an,d.pa,d.pi]=e.children;d.fi=d.an.firstChild}
+novo('ab',tx(330,64,'Um convite')+tx(452,158,'especial','g'));
+novo('fr',tx(330,62,'Você foi convidado')+tx(412,62,'para a festa mais')+tx(540,158,'esperada','g'));
+novo('foto',im('foto',-262,-262,524,524)+im('aro',-350,-350,700,700));
+novo('nome',tx(0,216,[...C.nome].map(l=>`<i>${l}</i>`).join(''),'g'));novo('ano',tx(0,62,'faz 1 aninho'));const LT=[...E.nome.querySelectorAll('i')];
+// tamanhos, para quem for presentear
+const ROUPA='1 ou 2',CALCADO='19 ou 20';
+const DET=[tx(0,98,'1 aninho do '+C.nome,'g'),tx(0,54,dia,'m'),tx(0,54,C.hora),tx(0,54,C.local,'m')+tx(66,46,C.rua+', '+C.bairro),'<div class="fio"></div>',tx(-24,44,'Se for presentear')+`<p class="t tam"><span>Roupa<b>${ROUPA}</b></span><span>Calçado<b>${CALCADO}</b></span></p>`].map((h,i)=>novo('d'+i,h)),DY=[574,682,748,842,970,1044];
+novo('bot',`<a class="b" id="bSim" target="_blank" rel="noopener" style="left:-440px;width:520px;background:var(--agua)">Confirmar presença</a><a class="b" id="bMapa" target="_blank" rel="noopener" style="left:100px;width:340px;background:#fff;color:#36584C">Ver no mapa</a>`);
+novo('dica',`<button class="b" id="abrir" style="left:-240px;top:-60px;width:480px;background:var(--agua)">Toque para abrir</button>`);
+$('bSim').href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`Oi! Confirmo presença no aniversário do ${C.nome}!`);$('bMapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${C.rua}, ${C.bairro.replace('Jd.','Jardim')}`);
+
+let meia=540,topo=0,t=0,ini=null,trava=false;
+const tela=()=>{const w=$('janela').clientWidth,h=$('janela').clientHeight,k=Math.min(w/1080,h/1920);palco.style.transform=`translate(${(w-1080*k)/2}px,${(h-1920*k)/2}px) scale(${k})`;meia=w/2/k;topo=960-h/2/k};addEventListener('resize',tela);tela();
+
+const P0=2,FIM=21;
+// passo suave: sai e chega devagar, com ritmo constante no meio
+const vai=u=>{u=cl(u);const a=.16,m=1/(1-a);return u<a?m*u*u/(2*a):u>1-a?1-m*(1-u)**2/(2*a):m*(u-a/2)};
+const op=(e,v)=>{v=v<.01?0:v>.99?1:v;if(e.v!==v){e.v=v;e.style.opacity=v;e.style.visibility=v?'visible':'hidden'}};
+// fn(T) devolve x, chão e tamanho (px por unidade); o quadro da caminhada acompanha a distância, para o pé não escorregar
+const anda=(n,fn,T,r,cam)=>{const d=DINOS[n],[x,y,s]=fn(T),[x0]=fn(T-.05),v=cam?Math.abs(x-x0)/.05/s:0;S(E[n],x,y,s/d.si);
+ const pa=1-io(cl((v-.12)/.25)),q=((Math.abs(x)/(s*.88*(n==='rex'?1.2:.96)))%1+1)%1,f=Math.floor((n==='tri'?1-q:q)*16)%16;
+ d.fi.style.transform=`translate(${-(f%4)*d.w}px,${-(f>>2)*d.h}px)`;op(d.an,pa<1?1:0);const pis=(r*.9+n.length*1.3+n.charCodeAt(0))%4.1<.13;op(d.pa,pis&&pa===1?0:pa);op(d.pi,pis&&pa===1?1:0);
+ const b=`scale(1,${(1+.006*sin(r*2+n.charCodeAt(1))).toFixed(4)})`;d.pa.style.transform=d.pi.style.transform=b};
+const sobe=(e,T,a,y,x=540,d=.8)=>{const u=p(T,a,a+d);S(e,x,y+(1-sai(u))*30,1);return io(u)};
+function draw(T,r){
+ const z=io(p(T,P0+6.3,P0+8.1)),c=io(p(T,P0+13.5,P0+15.1)),fora=meia-540;
+ S(E.av0,40-fora*.25,1504,.66);S(E.av1,1046+fora*.25,1494,.52);
+ // dinos
+ anda('rex',T=>T<P0+5?[mix(560,1560+fora,vai(p(T,P0+.1,P0+3.7))),1586,252]:[mix(-460-fora,236,vai(p(T,P0+13.9,P0+17.1))),1716,104],T,r,1);V(E.rex,T<P0+3.8||T>P0+13.8?1:0);
+ anda('bra',T=>[mix(mix(-560-fora,505,vai(p(T,P0+1.5,P0+5.9))),mix(275,545,vai(p(T,P0+13.6,P0+15.8))),z),mix(mix(1566,1628,z),1584,c),mix(mix(224,98,z),84,c)],T,r,z<=0||z>=1);V(E.bra,T>P0+1.4?1:0);
+ anda('bb',T=>[mix(mix(-260-fora,800,vai(p(T,P0+1.5,P0+6))),mix(505,570,c),z),mix(mix(1650,1700,z),1742,c),mix(mix(118,72,z),66,c)],T,r,z<=0);V(E.bb,T>P0+1.4?1:0);
+ anda('tri',T=>[mix(1400+fora,mix(838,850,c),vai(p(T,P0+8.3,P0+11.2))),mix(1690,1716,c),mix(128,108,c)],T,r,T<P0+12);V(E.tri,T>P0+8.2?1:0);
+ // abertura e frase
+ {const v=1-io(p(T,P0,P0+.5));V(E.ab,v*io(p(T,.1,.8)));S(E.ab,540,-(1-v)*24,1)}
+ [...E.fr.children].forEach((e,i)=>{const a=P0+1.1+i*.42;e.style.opacity=io(p(T,a,a+.7))*(1-io(p(T,P0+6,P0+6.6)));e.style.transform=`translateY(${((1-sai(p(T,a,a+.9)))*30).toFixed(1)}px)`});S(E.fr,540,0,1);
+ // foto
+ {const u=p(T,P0+6.8,P0+8);S(E.foto,540,mix(600,312,c)+(1-sai(u))*60,mix(.94,1,sai(u))*mix(1.02,.6,c));V(E.foto,io(cl(u*1.6)))}
+ const fim=1-io(p(T,P0+13.3,P0+13.9));S(E.nome,540,1068,1);V(E.nome,T<P0+14?1:0);
+ LT.forEach((e,i)=>{const a=P0+8.5+i*.09,u=p(T,a,a+.8);e.style.opacity=io(u)*fim;e.style.transform=`translateY(${((1-sai(u))*46).toFixed(1)}px)`});
+ V(E.ano,sobe(E.ano,T,P0+9.7,1222)*fim);
+ DET.forEach((e,k)=>V(e,sobe(e,T,P0+14.5+k*.16,DY[k])));V(E.bot,sobe(E.bot,T,P0+15.6,1140));
+}
+
+// música: "Dinossauros", do Mundo Bita, no tocador oficial do Spotify
+const FAIXA='spotify:track:2c9JSOnIet8d2SIL0BZfhN';let sp=null,pronto=false,quer=false,toca=false,falhou=false,entrou=false;
+// a prévia (quem não tem conta) já abre no segundo 5, na entrada do refrão; o Spotify só aceita segundos inteiros.
+// na música completa (quem tem conta) o refrão fica em 24,8 s
+const INICIO=5,REFRAO=24.8;
+// a prévia acaba no meio de uma frase: paramos antes, na pausa do fim do refrão, e a natureza some aos poucos
+const PAUSA=25380,mata=new Audio('fim.mp3');mata.preload='auto';let acabou=false,relogio=0;
+const encerra=()=>{if(acabou||!toca||!aberto)return;acabou=true;sp.pause();mata.muted=false;mata.currentTime=0;mata.play().catch(()=>{})};
+const falha=()=>{if(pronto)return;falhou=true;if(aberto){$('aviso').textContent='Ouvir a música no Spotify';$('aviso').style.pointerEvents='';$('aviso').hidden=false}};
+const som=()=>{quer=true;$('tv').classList.remove('fora');if(falhou)return falha();if(pronto)sp.play();setTimeout(()=>{if(!toca&&!falhou&&aberto){$('aviso').style.pointerEvents='none';$('aviso').hidden=false;$('tela').classList.add('grande')}},3000)};
+window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:FAIXA,width:290,height:80,startAt:INICIO},c=>{sp=c;
+ c.addListener('ready',()=>{pronto=true;if(quer)c.play()});
+ c.addListener('playback_update',e=>{if(!entrou&&e.data.duration>0&&!e.data.isPaused){entrou=true;if(e.data.duration>60000)c.seek(REFRAO)}toca=!e.data.isPaused;clearTimeout(relogio);if(toca&&!acabou&&e.data.duration<60000&&e.data.position<PAUSA)relogio=setTimeout(encerra,PAUSA-e.data.position);if(toca){$('aviso').hidden=true;$('tela').classList.remove('grande')}})});
+{const a=document.createElement('script');a.src='https://open.spotify.com/embed/iframe-api/v1';a.async=true;a.onerror=falha;document.head.append(a);setTimeout(falha,15000)}
+
+
+$('ui').innerHTML=`<button id="rever" aria-label="Ver de novo" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>`;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let aberto=false,chegou=false;
+$('rever').onclick=()=>{ini=null;t=0;aberto=false;$('aviso').hidden=true;$('tela').classList.remove('grande');$('tv').classList.add('fora');quer=false;toca=false;clearTimeout(relogio);mata.pause();if(sp){pronto=false;sp.loadUri(FAIXA,false,INICIO)}};
+const toque=()=>{if(aberto||calmo||t<=1.1)return;aberto=true;entrou=acabou=false;mata.muted=true;mata.play().then(()=>{if(!acabou){mata.pause();mata.currentTime=0}}).catch(()=>{});som()};$('janela').addEventListener('click',toque);
+// só começa quando todos os desenhos chegaram (ou depois de 8 s, em internet muito lenta)
+const mostra=()=>{chegou=true;palco.classList.add('pronto')};E.dica.id='dica';window.__e=E;Promise.all([...palco.querySelectorAll('img')].map(e=>e.decode().catch(()=>{}))).then(mostra);setTimeout(mostra,8000);
+const loop=n=>{const r=n/1000;if(!trava){if(ini===null||!chegou)ini=r;t=calmo?FIM:Math.min(FIM,r-ini);if(!aberto&&!calmo&&t>P0){ini=r-P0;t=P0}draw(t,calmo?1:r);const k=aberto||calmo?0:p(t,1.2,1.6);V(E.dica,k);S(E.dica,540,1716,1+.015*sin(r*3));$('rever').hidden=t<P0+17;palco.style.cursor=k?'pointer':''}requestAnimationFrame(loop)};
+window.quadro=(a,r=a)=>{trava=true;V(E.dica,0);draw(Math.min(FIM,a),r)};
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
