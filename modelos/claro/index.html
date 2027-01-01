@@ -30,6 +30,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .p>img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
 .t{position:absolute;left:-540px;width:1080px;text-align:center;white-space:nowrap;line-height:1;color:var(--terra);font-family:Fredoka,sans-serif;font-weight:500;margin:0}
 .g{font-family:Fredoka,sans-serif;font-weight:600}.g i{display:inline-block;font-style:normal;will-change:transform}
+.tam{top:2px;display:flex;justify-content:center;gap:52px;font-size:48px}.tam span{display:flex;align-items:center}.tam b{font-weight:600;margin-left:.28em}.tam svg{width:58px;height:58px;margin-right:14px}
 .b{position:absolute;display:flex;align-items:center;justify-content:center;height:120px;border:0;border-radius:60px;font:600 44px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;touch-action:manipulation;cursor:pointer;transition:scale .13s cubic-bezier(.23,1,.32,1);padding:0}
 .b:active{scale:.97}.b:focus-visible{outline:8px solid var(--terra);outline-offset:6px}
 .conf{position:absolute;left:0;top:0;width:22px;height:22px;will-change:transform}
@@ -80,7 +81,10 @@ dino('f',bra('f'));
 novo('ab',tx(430,76,'Um convite')+tx(560,168,'especial','g','var(--coral)'));
 novo('fr',tx(330,74,'Você foi convidado')+tx(424,74,'para a festa mais')+tx(560,150,'esperada!','g','var(--coral)'));
 novo('nome',tx(0,232,[...C.nome].map(l=>`<i>${l}</i>`).join(''),'g','var(--coral)'));novo('ano',tx(0,92,'faz 1 ano!'));const LT=[...E.nome.querySelectorAll('i')];
-const DET=[tx(0,104,'1 aninho do '+C.nome,'g','var(--coral)'),tx(0,64,dia,'g'),tx(0,58,C.hora),tx(0,56,C.local,'g','var(--agua)'),tx(-31,50,C.rua)+tx(31,50,C.bairro)].map((h,i)=>novo('d'+i,h)),DY=[612,728,802,898,990];
+// tamanhos, para quem for presentear
+const ROUPA='1 ou 2',CALCADO='19 ou 20';
+const icR='<svg viewBox="0 0 48 48"><path d="M17 6 5 13l5 10 5-2.500V41a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V20.500L38 23l5-10L31 6c-1.500 3.500-4 5-7 5s-5.500-1.500-7-5Z" fill="#B5D9E8"/></svg>',icC='<svg viewBox="0 0 48 48"><path d="M5 13c4 2.500 9 2.500 13-1l6 9c3 4 8 5 13 6 4 .8 6 3 6 7H5Z" fill="#F9CBB4"/><path d="M4 34h40v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#EEB095"/><path d="m20.500 21 4.500-3.500M24 25l4-4" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/></svg>';
+const DET=[tx(0,104,'1 aninho do '+C.nome,'g','var(--coral)'),tx(0,64,dia,'g'),tx(0,58,C.hora),tx(0,56,C.local,'g','var(--agua)'),tx(0,47,C.rua+', '+C.bairro),tx(-48,44,'Se for presentear:')+`<p class="t tam"><span>${icR}Roupa <b>${ROUPA}</b></span><span>${icC}Calçado <b>${CALCADO}</b></span></p>`].map((h,i)=>novo('d'+i,h)),DY=[556,666,738,832,896,1030];
 novo('bot',`<a class="b" id="bSim" target="_blank" rel="noopener" style="left:-446px;width:520px;background:var(--agua)">Confirmar presença</a><a class="b" id="bMapa" target="_blank" rel="noopener" style="left:98px;width:348px;background:#DDF0E9;color:#2F665D">Ver no mapa</a>`);
 const CF=Array.from({length:18},(_,i)=>{const e=document.createElement('i');e.className='conf';e.style.cssText=`background:${['#FBDD9C','#B5D9E8','#F9CBB4','#D6CBEC','#B4DDC4'][i%5]};border-radius:50%`;E.sol.before(e);return e});
 novo('dica',`<button class="b" id="abrir" style="left:-245px;top:-60px;width:490px;background:var(--agua)">Toque para abrir</button>`);
@@ -102,14 +106,14 @@ function draw(T,r){
  const z=io(p(T,P0+6.4,P0+8.2)),w=io(p(T,P0+6.2,P0+7.6)),c=io(p(T,P0+13.6,P0+15.3)),fora=meia-540;
  S(E.nu0,190-fora*.4+sin(r*.12)*40,250,.95);S(E.nu1,890+fora*.4+sin(r*.1+2)*40,150,.7);V(E.nu0,1-c*.0);
  S(E.vul,850,960+w*330,.72);V(E.vul,w<1?1:0);for(let i=0;i<3;i++){const u=(r*.13+i/3)%1;S(E['pu'+i],850+sin(r*.7+i*2)*22*u,915-u*300,.3+u*.45,sin(r+i)*8);V(E['pu'+i],sin(u*Math.PI)*(1-w)**3)}
- S(E.m0,540,1150,1);S(E.m1,540,1310,1);S(E.m2,540,1500,1);S(E.ar0,120,1262+w*320,.72,sin(r*.9)*1);S(E.ar1,985,1290+w*280,.6,sin(r*.8+1)*1);
+ S(E.m0,540,1150+c*56,1);S(E.m1,540,1310+c*30,1);S(E.m2,540,1500,1);S(E.ar0,120,1262+w*320,.72,sin(r*.9)*1);S(E.ar1,985,1290+w*280,.6,sin(r*.8+1)*1);V(E.ar0,w<1?1:0);V(E.ar1,w<1?1:0);
  [[70,1830,1],[1010,1800,.85],[-420,1700,1],[1530,1740,1.1]].forEach(([x,y,s],i)=>S(E['ma'+i],x,y,s,sin(r*1.1+i)*2));
  // a foto nasce no horizonte, como um sol
- {const n=io(p(T,P0+6.7,P0+9)),y=mix(mix(1560,566,n),302,c)+sin(r*1.1)*5*n,s=mix(1.2,.84,c);S(E.sol,540,y,s,r*5);S(E.foto,540,y,s,sin(r*.8)*.8);const v=T>P0+6.5?1:0;V(E.sol,v);V(E.foto,v)}
+ {const n=io(p(T,P0+6.7,P0+9)),y=mix(mix(1560,566,n),262,c)+sin(r*1.1)*5*n,s=mix(1.2,.75,c);S(E.sol,540,y,s,r*5);S(E.foto,540,y,s,sin(r*.8)*.8);const v=T>P0+6.5?1:0;V(E.sol,v);V(E.foto,v)}
  // dinos
  anda('ste',T=>[mix(150,1080+fora+200,vai(p(T,P0+.05,P0+3.4))),1690,.84],T,r);V(E.ste,T<P0+3.4?1:0);
  const gx=T=>mix(mix(-900-fora,120,vai(p(T,P0+1.5,P0+5.6))),mix(60,420,vai(p(T,P0+13.7,P0+15.7))),io(p(T,P0+6.4,P0+8.2)));
- anda('g',T=>[gx(T),mix(mix(1670,1650,z),1560,c),mix(mix(.9,.43,z),.38,c)],T,r);
+ anda('g',T=>[gx(T),mix(mix(1670,1650,z),1586,c),mix(mix(.9,.43,z),.38,c)],T,r);
  anda('f',T=>[mix(mix(-330-fora,690,vai(p(T,P0+1.5,P0+5.9))),mix(392,424,c),z),mix(mix(1700,1690,z),1740,c),mix(mix(.4,.27,z),.27,c)],T,r);V(E.g,T>P0+1.4?1:0);V(E.f,T>P0+1.4?1:0);
  anda('tri',T=>[mix(1200+fora,mix(624,660,c),vai(p(T,P0+8.6,P0+11.2))),mix(1690,1720,c),mix(.46,.42,c)],T,r);V(E.tri,T>P0+8.5?1:0);
  anda('rex',T=>[mix(-560-fora,28,vai(p(T,P0+13.7,P0+16.6))),1700,.41],T,r);V(E.rex,T>P0+13.6?1:0);
@@ -120,7 +124,7 @@ function draw(T,r){
  LT.forEach((e,i)=>{const a=P0+9.1+i*.13,u=p(T,a,a+.55);e.style.opacity=cl(u*3)*(1-io(p(T,P0+13.4,P0+13.9)));e.style.transform=`translateY(${((1-back(u))*70).toFixed(1)}px)`});
  {const u=p(T,P0+10.4,P0+11);S(E.ano,540,1168+(1-sai(u))*24,1);V(E.ano,io(u)*(1-io(p(T,P0+13.4,P0+13.9))))}
  CF.forEach((e,k)=>{const u=(T-P0-9.4)*(.17+q(k,.377)*.08)-q(k)*.25;S(e,540-meia+q(k,.7548)*2*meia+sin(r*1.4+k)*26,topo-40+u*1500,.7+q(k,.31)*.6);V(e,u>0&&u<1&&T<P0+18?sin(Math.PI*cl(u))*(1-c):0)});
- DET.forEach((e,k)=>{const a=P0+14.75+k*.15,u=p(T,a,a+.6);S(e,540,DY[k]+(1-sai(u))*26);V(e,io(u))});{const u=p(T,P0+15.5,P0+16.1);S(E.bot,540,1092+(1-sai(u))*26);V(E.bot,io(u))}
+ DET.forEach((e,k)=>{const a=P0+14.75+k*.15,u=p(T,a,a+.6);S(e,540,DY[k]+(1-sai(u))*26);V(e,io(u))});{const u=p(T,P0+15.65,P0+16.25);S(E.bot,540,1124+(1-sai(u))*26);V(E.bot,io(u))}
 }
 
 // música: "Dinossauros", do Mundo Bita, no tocador oficial do Spotify
